@@ -179,9 +179,11 @@ if result:
             'lookup': 'Record ID lookup used the local index.',
             'catalog': 'The catalog lists all matching records from the team database.',
             'not_configured': 'Groq is not configured. Local search results are available below.',
-            'insufficient_evidence': 'Groq found insufficient evidence for this query.',
+            'insufficient_evidence': 'No sufficiently relevant evidence was found. Try a case ID, an exact error code, or a more specific symptom.',
             'unavailable': 'Groq could not return valid citations. Local search results are available below.',
         }[ai_result['status']])
+        if ai_result['status'] == 'insufficient_evidence':
+            st.stop()
         for selection in ai_result.get('explanations', []):
             with st.expander(f"Why Groq selected {selection['record_id']}", expanded=True):
                 st.text(f"Local relevance {selection['confidence']}/100 · {selection['verification']}")
@@ -204,7 +206,11 @@ if result:
     if hits or result['mode'] == 'catalog':
         with st.expander(f'{len(hits)} matching records', expanded=result['mode'] == 'catalog'):
             if hits:
-                st.dataframe(hits, hide_index=True, use_container_width=True)
+                st.dataframe(hits, hide_index=True, use_container_width=True, column_config={
+                    'confidence': st.column_config.NumberColumn('Match confidence', format='%d/100'),
+                    'symptoms': 'Recorded symptoms',
+                    'why_matched': 'Why this matched',
+                })
                 data = runtime.store.load(team)
                 if result['mode'] == 'catalog':
                     ids = {(hit['source'], hit['record_id']) for hit in hits}

@@ -139,6 +139,17 @@ class ReactApiEndpointTests(unittest.TestCase):
                 lookup = client.post('/triage', json=dict(ticket, problem_description='CASE-101'), headers=viewer)
                 self.assertEqual(lookup.json()['ai_search']['status'], 'lookup')
                 complete.assert_not_called()
+                for query in ('banana cake recipe', 'gateway banana cake', 'gateway timeout banana cake',
+                              'gateway timeout ERR-UNRELATED', 'gateway without timeout'):
+                    with self.subTest(query=query):
+                        unrelated = client.post('/triage', json=dict(ticket, problem_description=query), headers=viewer)
+                        answer = unrelated.json()
+                        self.assertEqual(answer['ai_search'], {'status': 'insufficient_evidence', 'citations': []})
+                        for field in ('precedent_cards', 'search_hits', 'record_matches', 'active_cases'):
+                            self.assertEqual(answer[field], [])
+                wrong_version = client.post('/triage', json=dict(ticket, version='v9.9'), headers=viewer)
+                self.assertEqual(wrong_version.json()['ai_search']['status'], 'insufficient_evidence')
+                complete.assert_not_called()
             with patch.dict(os.environ, {'GROQ_API_KEY': ''}):
                 self.assertEqual(client.post('/triage', json=ticket, headers=viewer).json()['ai_search']['status'],
                                  'not_configured')
@@ -153,10 +164,18 @@ class ReactApiEndpointTests(unittest.TestCase):
                 self.assertEqual(catalog['ai_search']['status'], 'catalog')
                 self.assertEqual({hit['record_id'] for hit in catalog['search_hits']},
                                  {'CASE-101', *(case['case_id'] for case in more_cases)})
+                self.assertTrue(all('confidence' not in hit for hit in catalog['search_hits']))
                 complete.assert_not_called()
             search = client.post('/triage', json=dict(ticket, ai_search=False), headers=viewer).json()
             self.assertEqual(len(search['search_hits']), 41)
+            match = next(hit for hit in search['search_hits'] if hit['record_id'] == 'CASE-101')
+            self.assertEqual(match['symptoms'], 'gateway timeout under load')
+            self.assertTrue(any('timeout' in reason for reason in match['why_matched']))
             self.assertLess(len(search['precedent_cards']), len(search['search_hits']))
+            scores = {hit['record_id']: hit['confidence'] for hit in search['search_hits']}
+            self.assertEqual(list(scores.values()), sorted(scores.values(), reverse=True))
+            for card in search['precedent_cards']:
+                self.assertEqual(scores[card['record_id']], card['confidence'])
 
 
 if __name__ == '__main__':

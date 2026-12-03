@@ -37,7 +37,7 @@ class SynthesisEngine:
                 if card["confidence"] > 0:
                     cards.append(card)
 
-        cards.sort(key=lambda c: (c["exact_id_match"], c["linked_id_match"], c['exact_error_match'], c['detail_match'], c["confidence"], c["score_breakdown"].get("keywords", 0), c['hybrid_score'], c["rank_score"]), reverse=True)
+        cards.sort(key=lambda c: (c["exact_id_match"], c["linked_id_match"], c['prioritized_peer'], c['exact_error_match'], c['detail_match'], c["confidence"], c["score_breakdown"].get("keywords", 0), c['hybrid_score'], c["rank_score"]), reverse=True)
         seen = set()
         cards = [c for c in cards if not (c["record_id"] in seen or seen.add(c["record_id"]))]
         return cards[:max_cards]
@@ -53,17 +53,11 @@ class SynthesisEngine:
 
         # ---------- confidence ----------
         rank_score = item.get("_rank_score", 0.0)
-        confidence = self._confidence(rank_score, verification, signals, item)
+        confidence = self.match_confidence(item, signals, category)
 
         resolution_verified = resolution_evidence(item, category == 'ranked_playbooks')
-        diagnostic = category == 'ranked_playbooks' and (not resolution_verified or item.get('purpose') == 'diagnostic' or 'diagnostic' in item.get('title', '').lower())
-        if diagnostic or category == "ranked_open_cases":
-            confidence = min(confidence, 55)
-        if environment_differences(signals.get('environment'), item.get('environment', {})):
-            confidence = min(confidence, 45)
-        contradicted = [symptom for symptom in signals.get('absent_symptoms', []) if symptom in str(item.get('symptoms', '')).lower()]
-        if contradicted:
-            confidence = min(confidence, 30)
+        diagnostic = self._is_diagnostic(item, category)
+        contradicted = self._contradicted_symptoms(item, signals)
 
         # ---------- why matched (grounded) ----------
         why = self._why_matched(item, signals, category)
@@ -109,6 +103,7 @@ class SynthesisEngine:
             "resolution_verified": resolution_verified and not diagnostic,
             "verification_label": 'Verified source resolution' if resolution_verified and not diagnostic else 'Diagnostic / resolution not verified',
             "exact_error_match": bool(item.get('_error_match')),
+            "prioritized_peer": bool(item.get('_prioritize_peer')),
             "exact_id_match": bool(item.get('_exact_id_match')),
             "linked_id_match": bool(item.get('_linked_id_match')),
             "detail_match": bool(item.get('_detail_match')),
@@ -124,6 +119,28 @@ class SynthesisEngine:
             if item.get(key):
                 return str(item[key])
         return "UNKNOWN"
+
+    def match_confidence(self, item, signals, category):
+        verification = (item.get('verification_status') or item.get('status') or 'unknown').lower()
+        confidence = self._confidence(item.get('_rank_score', 0.0), verification, signals, item)
+        if self._is_diagnostic(item, category) or category == 'ranked_open_cases':
+            confidence = min(confidence, 55)
+        if environment_differences(signals.get('environment'), item.get('environment', {})):
+            confidence = min(confidence, 45)
+        if self._contradicted_symptoms(item, signals):
+            confidence = min(confidence, 30)
+        return confidence
+
+    @staticmethod
+    def _is_diagnostic(item, category):
+        return category == 'ranked_playbooks' and (not resolution_evidence(item, True)
+                                                  or item.get('purpose') == 'diagnostic'
+                                                  or 'diagnostic' in item.get('title', '').lower())
+
+    @staticmethod
+    def _contradicted_symptoms(item, signals):
+        symptoms = str(item.get('symptoms', '')).lower()
+        return [symptom for symptom in signals.get('absent_symptoms', []) if symptom in symptoms]
 
     def _confidence(self, rank_score: float, verification: str,
                     signals: Dict, item: Dict) -> int:
@@ -241,9 +258,9 @@ class SynthesisEngine:
                 reasons.append(f"matching severity: {item.get('severity')}")
 
         # Environment evidence
-        if item.get("environment") and signals.get("environment"):
-            if item.get("environment", "").lower() == signals.get("environment", "").lower():
-                reasons.append(f"same environment: {item.get('environment')}")
+        ticket_environment = signals.get('environment')
+        if ticket_environment and item.get('environment') == ticket_environment:
+            reasons.append(f"same environment: {ticket_environment}")
         if item.get("deployment_type") and signals.get("deployment_type"):
             if item.get("deployment_type", "").lower() == signals.get("deployment_type", "").lower():
                 reasons.append(f"same deployment: {item.get('deployment_type')}")
@@ -317,11 +334,6 @@ class SynthesisEngine:
         if item.get("customer") and signals.get("customer"):
             if item.get("customer", "").lower() != signals.get("customer", "").lower():
                 diffs.append(f"customer differs: ticket={signals.get('customer')}, precedent={item.get('customer')}")
-
-        # Environment difference
-        if item.get("environment") and signals.get("environment"):
-            if item.get("environment", "").lower() != signals.get("environment", "").lower():
-                diffs.append(f"environment differs: ticket={signals.get('environment')}, precedent={item.get('environment')}")
 
         # Deployment type difference
         if item.get("deployment_type") and signals.get("deployment_type"):

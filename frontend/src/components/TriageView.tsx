@@ -47,7 +47,7 @@ const AI_SEARCH_MESSAGES = {
   lookup: 'Record ID lookup used the local index.',
   catalog: 'The catalog lists all matching records from the team database.',
   not_configured: 'Groq is not configured. Local search results are available below.',
-  insufficient_evidence: 'Groq found insufficient evidence for this query. Review the local results below.',
+  insufficient_evidence: 'No sufficiently relevant evidence was found for this query. Try a case ID, an exact error code, or a more specific symptom.',
   unavailable: 'Groq could not return valid citations. Local search results are available below.',
 };
 
@@ -125,7 +125,8 @@ export function TriageView({
   };
 
   const cards = result?.precedent_cards || [];
-  const hits = result?.search_hits || [];
+  const aiAbstained = result?.ai_search?.status === 'insufficient_evidence';
+  const hits = aiAbstained ? [] : result?.search_hits || [];
   const pageSize = 25;
   const exportCatalog = async () => {
     setExportingCatalog(true);
@@ -462,6 +463,17 @@ export function TriageView({
                   {hit.record_id}
                 </button>
                 <span className="ml-2">{[hit.title, hit.status].filter(Boolean).join(' · ')}</span>
+                {typeof hit.confidence === 'number' && (
+                  <span className="ml-2 rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold tabular-nums dark:bg-slate-800">
+                    Match confidence {hit.confidence}/100
+                  </span>
+                )}
+                {hit.why_matched && (
+                  <div className="mt-1 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                    <p><strong>Recorded symptoms</strong> {Array.isArray(hit.symptoms) ? hit.symptoms.join(' · ') : hit.symptoms || 'Unavailable in the source'}</p>
+                    <p><strong>Why this matched</strong> {hit.why_matched.join(' · ')}</p>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -477,7 +489,11 @@ export function TriageView({
         </section>
       ) : null}
 
-      {result?.mode === 'catalog' ? null : result ? (
+      {aiAbstained ? (
+        <p role="status" className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-sm">
+          {AI_SEARCH_MESSAGES.insufficient_evidence}
+        </p>
+      ) : result?.mode === 'catalog' ? null : result ? (
         <div className="space-y-5">
           {/* Metric Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">

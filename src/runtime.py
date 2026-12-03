@@ -67,7 +67,7 @@ class Runtime:
                     for card in result['precedent_cards']:
                         card['learned_relevance'] = round(probability(model['weights'], card['score_breakdown']), 3)
                     # Guardrail buckets take precedence over learned relevance.
-                    result['precedent_cards'].sort(key=lambda c: (c['exact_id_match'], c['linked_id_match'], c['confidence'] >= 60, c['learned_relevance']), reverse=True)
+                    result['precedent_cards'].sort(key=lambda c: (c['exact_id_match'], c['linked_id_match'], c['prioritized_peer'], c['confidence'] >= 60, c['learned_relevance']), reverse=True)
                 _cache[key] = deepcopy(result)
                 while len(_cache) > settings['cache_size']:
                     _cache.popitem(last=False)
@@ -78,6 +78,12 @@ class Runtime:
         result['insights'] = assess(query, result['signals'], active, settings)
         if ai_search:
             result['ai_search'] = search_evidence(result)
+            if result['ai_search']['status'] == 'insufficient_evidence':
+                for field in ('precedent_cards', 'record_matches', 'search_hits', 'active_cases',
+                              'concurrent_incident_alerts', 'duplicate_links'):
+                    result[field] = []
+                result['retrieval_summary'] = dict.fromkeys(result['retrieval_summary'], 0)
+                result['insights'] = assess(query, result['signals'], [], settings)
         result['elapsed_ms'] = round((time.perf_counter() - started)*1000, 2)
         if save_history:
             self.store.record_history(team, result)

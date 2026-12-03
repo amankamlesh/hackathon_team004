@@ -12,7 +12,7 @@ from signal_extraction import extract_signals, detect_symptom_type  # noqa: E402
 from retrieval import RetrievalEngine  # noqa: E402
 from ranking import RankingEngine  # noqa: E402
 from synthesis import SynthesisEngine  # noqa: E402
-from local_search import LocalIndex, tokens
+from local_search import LocalIndex, concepts, record_text, tokens
 from grounding import claims_for, validate_claims
 from insights import assess
 from evidence import version_family, environment_differences
@@ -162,6 +162,14 @@ class TriageService:
         if filters and not id_only:
             retrieval_results = self._apply_filters(retrieval_results, filters)
         ranked = self.ranking_engine.rank_all(retrieval_results, signals)
+        active_cases = self.retrieval_engine.get_active_cases()
+        concurrent_alerts = self._detect_concurrent_incidents(ranked, signals, active_cases)
+        alerted_ids = {alert['case_id'] for alert in concurrent_alerts}
+        # Surface the highest-ranked peer before truncating the cards, without changing its score.
+        if not id_only:
+            peer = next((item for item in ranked['ranked_open_cases'] if item['case_id'] in alerted_ids), None)
+            if peer:
+                peer['_prioritize_peer'] = True
         cards = self.synthesis_engine.generate_precedent_cards(ranked, signals)
         records = {self.synthesis_engine._get_id(item): item for items in self.retrieval_engine.get_all_results().values() for item in items}
         for card in cards:
@@ -178,16 +186,8 @@ class TriageService:
                 for field in ('product_version', 'component', 'symptoms', 'error_signatures', 'environment', 'resource_state')]
 
         # ---------- CONCURRENT INCIDENT DETECTION ----------
-        active_cases = self.retrieval_engine.get_active_cases()
-        concurrent_alerts = self._detect_concurrent_incidents(ranked, signals, active_cases)
-        alerted_ids = {alert['case_id'] for alert in concurrent_alerts}
         for card in cards:
             card['concurrent_match'] = card['record_id'] in alerted_ids
-        # Peer incidents should be visible before historical suggestions, without
-        # raising their verification status or their capped relevance score.
-        cards.sort(key=lambda card: (card['exact_id_match'], card['linked_id_match'],
-                                    card['concurrent_match'] and card['score_breakdown'].get('keywords', 0) >= 20), reverse=True)
-
         # ---------- NOVEL-ISSUE GUARDRAIL ----------
         novel_issue = self._is_novel_issue(cards, ranked, signals)
 
@@ -203,7 +203,10 @@ class TriageService:
             "signals": signals,
             "record_matches": record_matches,
             "precedent_cards": cards,
-            "search_hits": self._search_hits({source: ranked[f'ranked_{source}'] for source in self.retrieval_engine.SOURCES}),
+            "search_hits": self._search_hits(
+                {source: ranked[f'ranked_{source}'] for source in self.retrieval_engine.SOURCES},
+                signals=None if id_only else signals,
+            ),
             "retrieval_summary": {
                 "total_candidates": total_candidates,
                 "resolved_cases": len(ranked.get("ranked_cases", [])),
@@ -219,16 +222,54 @@ class TriageService:
         }
 
     # ------------------------------------------------------------------ #
-    def _search_hits(self, groups):
-        return [
+    def _search_hits(self, groups, signals=None):
+        hits = [
             {
                 'record_id': self.synthesis_engine._get_id(record),
                 'source': 'cases' if source == 'open_cases' else source,
                 'title': record.get('title') or '',
                 'status': record.get('status') or '',
+                **({'confidence': self.synthesis_engine.match_confidence(record, signals, f'ranked_{source}')}
+                   if signals is not None else {}),
+                **(self._match_details(record, signals) if signals is not None else {}),
             }
             for source, records in groups.items() for record in records
         ]
+        if signals is not None:
+            hits.sort(key=lambda hit: hit['confidence'], reverse=True)
+        return hits
+
+    def _match_details(self, record, signals):
+        """Explain the evidence used for retrieval without inferring a root cause."""
+        reasons = []
+        if record.get('_error_match'):
+            reasons.append('Exact error signatures: ' + ', '.join(record['_error_match']))
+        keywords = self.synthesis_engine._matched_keywords(record, signals.get('match_keywords', []))
+        if keywords:
+            reasons.append('Shared search terms: ' + ', '.join(keywords[:8]))
+        shared_concepts = concepts(signals.get('search_text', '')) & concepts(record_text(record))
+        if shared_concepts:
+            reasons.append('Shared technical topics: ' + ', '.join(topic.replace('_', ' ') for topic in sorted(shared_concepts)))
+        ticket_version, record_version = signals.get('product_version'), record.get('product_version')
+        if ticket_version and record_version:
+            normalize = self.ranking_engine._norm_version
+            if normalize(ticket_version) == normalize(record_version):
+                reasons.append(f'Same product version: {record_version}')
+            elif version_family(ticket_version) and version_family(ticket_version) == version_family(record_version):
+                reasons.append(f'Same version family: ticket {ticket_version}, record {record_version}')
+            else:
+                reasons.append(f'Version differs: ticket {ticket_version}, record {record_version}')
+        ticket_component = normalize_component(signals.get('component'))
+        if ticket_component and ticket_component == normalize_component(record.get('component')):
+            reasons.append(f'Same component: {record["component"]}')
+        if record.get('_detail_match'):
+            reasons.append('The search terms occur in the record.')
+        if not reasons:
+            reasons.append('Limited evidence from related terms or metadata.')
+        return {
+            'symptoms': record.get('symptoms') or '',
+            'why_matched': reasons,
+        }
 
     def _merge(self, base: Dict[str, List[Dict]], extra: Dict[str, List[Dict]]) -> Dict:
         """Union of two retrieval result dicts, deduped by record id."""

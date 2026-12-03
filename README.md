@@ -34,6 +34,8 @@ Groq selects evidence IDs. The server validates the selection and displays origi
 
 Search for `all cases`, `all bugs`, `all playbooks`, or `all records` to open a filtered catalog and download the matching raw records as JSON. Catalog queries use the team database directly. Symptom and field searches list all retrieved matches alongside the shorter precedent analysis.
 
+Before calling Groq, AI search checks individual excerpts for substantive shared terms or the requested error signature and excludes records with explicit component or version-family conflicts. Generic words and negated mentions do not count as evidence. Both interfaces show an insufficient-evidence message when the check fails or Groq abstains. Local search remains available for broader exploration.
+
 ## Implemented offline features
 
 - Exact-ID lookup and explicit case links; all-field record search, including nested values.
@@ -83,6 +85,28 @@ Records accept optional source fields; supplied status, verification, severity, 
 
 ## Verification
 
+### Jury walkthrough
+
+```mermaid
+flowchart LR
+    A[Resolved and open cases, bugs, playbooks] --> B[Team knowledge index]
+    C[Ticket and editable diagnostic signals] --> D[Cross-source retrieval and version checks]
+    B --> D
+    D --> E[Relevance and resolution ranking]
+    E --> F[Ranked matches, cited actions, and peer alerts]
+    F --> G[TSR feedback and duplicate links]
+```
+
+The full matches list shows each record's documented symptoms, match confidence, and reasons such as shared terms, exact error signatures, component alignment, and version differences. Detailed precedent cards add verification, citations, and documented actions.
+
+| Acceptance scenario | Demo query | What to show |
+|---|---|---|
+| Historical precedent and playbook | `Since upgrading our gateway nodes to v4.2, nightly batch syncs stall at 80% with a timeout warning.` | Compare the symptoms with CASE-8934 and BUG-3312. Open PB-109 and show its cited actions. |
+| Concurrent incident | `Intermittent sync failures with connection reset on our gateway nodes.` | Open the peer alert and inspect the active case and any linked bug status. |
+| Version drift and novel issue | `Completely novel storage anomaly on v5.0 with strange memory leaks.` | Show the version warning and novel-issue banner in local search, then enable Groq to demonstrate abstention when the scoped evidence is insufficient. |
+
+The prototype uses bundled demonstration data and a team-scoped SQLite index. The coverage matrix and golden evaluation describe what the fixtures verify. They do not measure production triage time savings.
+
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe scripts/check.py
@@ -90,7 +114,7 @@ Records accept optional source fields; supplied status, verification, severity, 
 
 This local command is suitable for an existing CI runner; no hosted CI service is configured. It runs 39 acceptance checks, the unit/integration suite, and the seven-query golden set. Tests use temporary databases and preserve your data.
 
-The golden set is small and based on the demo scenarios, not an independent production benchmark. Its initial observed MRR is 1.0 and precision@5 is 0.30 across six positive queries (empty-ID query excluded from averages). Precision@5 uses a fixed denominator of five, including queries with only one labeled relevant record. Expand the labels before judging general search quality.
+The demo golden set recorded MRR of 0.917 and precision@5 of 0.267 across six positive queries. Precision@5 uses a fixed denominator of five even when a query has only one labeled relevant record. The fixtures do not establish production retrieval accuracy.
 
 ## Structure
 

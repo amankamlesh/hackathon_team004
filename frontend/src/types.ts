@@ -157,7 +157,15 @@ export interface TriageResult {
     signal_overrides?: SignalOverrides | null;
   };
   mode: 'lookup' | 'triage' | 'catalog';
-  search_hits?: Array<{ record_id: string; source: string; title: string; status: string }>;
+  search_hits?: Array<{
+    record_id: string;
+    source: string;
+    title: string;
+    status: string;
+    confidence?: number;
+    symptoms?: string | string[];
+    why_matched?: string[];
+  }>;
   signals: ExtractedSignals;
   record_matches: Array<{ record_id: string; source: string; record: Record<string, unknown> }>;
   precedent_cards: PrecedentCard[];

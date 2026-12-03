@@ -14,6 +14,8 @@ def version_family(value):
     return match.groups() if match else None
 
 def environment_differences(ticket, record):
+    if not isinstance(ticket, dict) or not isinstance(record, dict):
+        return []
     return [f'ENVIRONMENT MISMATCH: {key}: ticket={value}, precedent={record[key]}'
             for key, value in (ticket or {}).items() if value and record.get(key) and str(value).casefold() != str(record[key]).casefold()]
 
