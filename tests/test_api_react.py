@@ -127,11 +127,16 @@ class ReactApiEndpointTests(unittest.TestCase):
                                 {'evidence_ids': [1], 'answer': 'Invented cause'}):
                     complete.return_value = invalid
                     fallback = client.post('/triage', json=ticket, headers=viewer).json()
-                    self.assertEqual(fallback['ai_search'], {'status': 'unavailable', 'citations': []})
+                    self.assertEqual(fallback['ai_search']['status'], 'unavailable')
+                    self.assertEqual(fallback['ai_search']['citations'], result['ai_search']['citations'])
                     self.assertEqual(fallback['precedent_cards'], result['precedent_cards'])
                 complete.return_value = {'evidence_ids': []}
-                self.assertEqual(client.post('/triage', json=ticket, headers=viewer).json()['ai_search']['status'],
-                                 'insufficient_evidence')
+                fallback = client.post('/triage', json=ticket, headers=viewer).json()['ai_search']
+                self.assertEqual(fallback['status'], 'local_evidence')
+                self.assertEqual(fallback['citations'], result['ai_search']['citations'])
+                paraphrase = client.post('/triage', json=dict(ticket, problem_description='why is gateway timing out'),
+                                          headers=viewer).json()['ai_search']
+                self.assertEqual(paraphrase['status'], 'local_evidence')
                 complete.side_effect = TimeoutError
                 self.assertEqual(client.post('/triage', json=ticket, headers=viewer).json()['ai_search']['status'],
                                  'unavailable')

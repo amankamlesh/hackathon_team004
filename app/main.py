@@ -176,16 +176,18 @@ if result:
         st.subheader('Groq AI search')
         st.caption({
             'grounded': 'Excerpts from related records. Check applicability to this ticket.',
+            'local_evidence': 'Groq selected no citations. These excerpts passed the local relevance checks.',
             'lookup': 'Record ID lookup used the local index.',
             'catalog': 'The catalog lists all matching records from the team database.',
-            'not_configured': 'Groq is not configured. Local search results are available below.',
+            'not_configured': 'Groq is not configured. These excerpts passed the local relevance checks.',
             'insufficient_evidence': 'No sufficiently relevant evidence was found. Try a case ID, an exact error code, or a more specific symptom.',
-            'unavailable': 'Groq could not return valid citations. Local search results are available below.',
+            'unavailable': 'Groq could not return valid citations. These excerpts passed the local relevance checks.',
         }[ai_result['status']])
         if ai_result['status'] == 'insufficient_evidence':
             st.stop()
         for selection in ai_result.get('explanations', []):
-            with st.expander(f"Why Groq selected {selection['record_id']}", expanded=True):
+            label = 'Why Groq selected' if ai_result['status'] == 'grounded' else 'Why this matched'
+            with st.expander(f"{label} {selection['record_id']}", expanded=True):
                 st.text(f"Local relevance {selection['confidence']}/100 · {selection['verification']}")
                 if selection['exact_error_match']:
                     st.text('The ticket and record share an exact error signature.')
@@ -195,7 +197,7 @@ if result:
                 for evidence in selection['evidence']:
                     st.text(f"{evidence['field'].replace('_', ' ')} · {evidence['text']}")
                     terms = ', '.join(evidence['shared_terms'])
-                    st.text(f'Shared search terms · {terms}' if terms else 'Selected for contextual relevance by Groq.')
+                    st.text(f'Shared search terms · {terms}' if terms else 'Matched an error signature from the query.')
                 for difference in selection['differences']:
                     st.text(difference)
         if 'explanations' not in ai_result:

@@ -5,7 +5,7 @@
     "severity": "S2",
     "product_version": "v4.2",
     "component": "gateway",
-    "symptoms": "Nightly batch sync stalls at 80% with a timeout warning after upgrading gateway nodes; CPU and memory look normal.",
+    "symptoms": "Nightly batch sync stalls at 90% with a timeout warning after upgrading gateway nodes; CPU and memory look normal for the user 1234.",
     "error_signature": "thread pool exhaustion in gateway batch serializer",
     "root_cause": "Gateway serializer thread pool too small for v4.2 batch loads; upgrade changed default concurrency",
     "resolution_steps": [

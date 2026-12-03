@@ -44,11 +44,12 @@ interface TriageViewProps {
 
 const AI_SEARCH_MESSAGES = {
   grounded: 'Excerpts from related records. Use the citations to check applicability to this ticket.',
+  local_evidence: 'Groq selected no citations. These excerpts passed the local relevance checks.',
   lookup: 'Record ID lookup used the local index.',
   catalog: 'The catalog lists all matching records from the team database.',
-  not_configured: 'Groq is not configured. Local search results are available below.',
+  not_configured: 'Groq is not configured. These excerpts passed the local relevance checks.',
   insufficient_evidence: 'No sufficiently relevant evidence was found for this query. Try a case ID, an exact error code, or a more specific symptom.',
-  unavailable: 'Groq could not return valid citations. Local search results are available below.',
+  unavailable: 'Groq could not return valid citations. These excerpts passed the local relevance checks.',
 };
 
 const EXAMPLES = [
@@ -548,7 +549,7 @@ export function TriageView({
               {result.ai_search.explanations?.map((explanation) => (
                 <article key={explanation.record_id} className="rounded-lg border border-slate-200 dark:border-slate-700 p-3 space-y-2 text-sm">
                   <h3 className="font-semibold">
-                    Why Groq selected{' '}
+                    {result.ai_search?.status === 'grounded' ? 'Why Groq selected' : 'Why this matched'}{' '}
                     <button type="button" className="underline" onClick={() => onInspectId(explanation.record_id)}>
                       {explanation.record_id}
                     </button>
@@ -563,7 +564,7 @@ export function TriageView({
                       <p className="font-medium">{field.replace(/_/g, ' ')}</p>
                       <blockquote className="whitespace-pre-wrap break-words">{text}</blockquote>
                       <p className="text-xs text-slate-500">
-                        {shared_terms.length ? `Shared search terms · ${shared_terms.join(', ')}` : 'Selected for contextual relevance by Groq.'}
+                        {shared_terms.length ? `Shared search terms · ${shared_terms.join(', ')}` : 'Matched an error signature from the query.'}
                       </p>
                     </div>
                   ))}

@@ -138,7 +138,7 @@ export interface DuplicateLink {
 
 export interface TriageResult {
   ai_search?: {
-    status: 'grounded' | 'lookup' | 'catalog' | 'not_configured' | 'insufficient_evidence' | 'unavailable';
+    status: 'grounded' | 'local_evidence' | 'lookup' | 'catalog' | 'not_configured' | 'insufficient_evidence' | 'unavailable';
     citations: Array<{ record_id: string; field: string; text: string }>;
     explanations?: Array<{
       record_id: string;

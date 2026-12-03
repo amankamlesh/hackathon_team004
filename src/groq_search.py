@@ -14,8 +14,10 @@ from taxonomy import normalize_component
 
 EVIDENCE_FIELDS = {'title', 'summary', 'symptoms', 'purpose', 'error_signature', 'error_signatures'}
 MAX_SELECTIONS = 5
-GENERIC_TERMS = set('all any about case cases data details does error errors explain get give how issue issues lookup me problem problems record records search show support tell ticket tickets want was were what when where which why will would'.split())
+GENERIC_TERMS = set('all any about at case cases data details does error errors explain get give how is issue issues lookup me problem problems record records search show support tell ticket tickets want was were what when where which why will would'.split())
 VERSION_TERM = re.compile(r'v?\d+(?:\.\d+)+')
+TECHNICAL_IDENTIFIER = re.compile(r'[a-z][a-z0-9]*(?:[_-][a-z0-9]+)+', re.I)
+PERCENTAGE = re.compile(r'\b(\d+(?:\.\d+)?)\s*%')
 
 
 def _complete(api_key, model, payload):
@@ -56,14 +58,22 @@ def search_evidence(result):
     records = []
     cards = {}
     signals = result['signals']
-    query_terms = _specific_terms(signals.get('search_text') or result['query'].casefold())
+    search_text = signals.get('search_text', result['query'])
+    query_terms = _specific_terms(search_text)
+    percentages = set(PERCENTAGE.findall(search_text))
     query_errors = {code.upper() for code in signals.get('error_signatures', [])}
+    identifier = result['query'].strip()
+    if not TECHNICAL_IDENTIFIER.fullmatch(identifier):
+        identifier = ''
+    allowed_fields = EVIDENCE_FIELDS | {'resolution_steps', 'actions'} if identifier else EVIDENCE_FIELDS
+    explicit_component = result['input_context'].get('component')
     for card in result['precedent_cards']:
         source = card['source_record']
-        if not card['grounded'] or _scope_conflicts(signals, source):
+        if not card['grounded'] or _scope_conflicts(signals.get('product_version'), explicit_component, source):
             continue
-        excerpts = [claim for claim in card['claims'] if claim['field'] in EVIDENCE_FIELDS
-                    and 0 < len(claim['text']) <= 1000 and _supports_query(claim['text'], query_terms, query_errors)]
+        excerpts = [claim for claim in card['claims'] if claim['field'] in allowed_fields
+                    and 0 < len(claim['text']) <= 1000
+                    and _supports_query(claim['text'], query_terms, query_errors, identifier, percentages)]
         if not excerpts:
             continue
         cards[card['record_id']] = card
@@ -77,9 +87,6 @@ def search_evidence(result):
     if not evidence:
         return {'status': 'insufficient_evidence', 'citations': []}
     api_key = os.environ.get('GROQ_API_KEY', '').strip()
-    if not api_key:
-        return {'status': 'not_configured', 'citations': []}
-
     payload = {
         'query': result['query'][:4000],
         'version': str(result['signals'].get('product_version') or '')[:100],
@@ -88,19 +95,30 @@ def search_evidence(result):
         'evidence': [dict(claim, id=index, shared_terms=_shared_terms(claim, query_terms))
                      for index, claim in enumerate(evidence, 1)],
     }
-    try:
-        selection = _complete(api_key, os.environ.get('GROQ_MODEL', '').strip() or 'openai/gpt-oss-20b', payload)
-        if not isinstance(selection, dict) or set(selection) != {'evidence_ids'}:
-            raise ValueError('Invalid Groq response schema')
-        ids = selection['evidence_ids']
-        if (not isinstance(ids, list) or len(ids) > MAX_SELECTIONS
-                or any(type(index) is not int or not 1 <= index <= len(evidence) for index in ids)
-                or len(set(ids)) != len(ids)):
-            raise ValueError('Invalid evidence IDs')
-    except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError):
-        return {'status': 'unavailable', 'citations': []}
+    ids = []
+    status = 'not_configured'
+    if api_key:
+        try:
+            selection = _complete(api_key, os.environ.get('GROQ_MODEL', '').strip() or 'openai/gpt-oss-20b', payload)
+            if not isinstance(selection, dict) or set(selection) != {'evidence_ids'}:
+                raise ValueError('Invalid Groq response schema')
+            ids = selection['evidence_ids']
+            if (not isinstance(ids, list) or len(ids) > MAX_SELECTIONS
+                    or any(type(index) is not int or not 1 <= index <= len(evidence) for index in ids)
+                    or len(set(ids)) != len(ids)):
+                raise ValueError('Invalid evidence IDs')
+            status = 'grounded' if ids else 'local_evidence'
+        except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError):
+            ids = []
+            status = 'unavailable'
 
-    citations = [evidence[index - 1] for index in ids]
+    if ids:
+        citations = [evidence[index - 1] for index in ids]
+    else:
+        first_by_record = {}
+        for claim in evidence:
+            first_by_record.setdefault(claim['record_id'], claim)
+        citations = list(first_by_record.values())[:MAX_SELECTIONS]
     explanations = {}
     for citation in citations:
         record_id = citation['record_id']
@@ -117,7 +135,7 @@ def search_evidence(result):
             }
         explanations[record_id]['evidence'].append(dict(citation, shared_terms=_shared_terms(citation, query_terms)))
     return {
-        'status': 'grounded' if ids else 'insufficient_evidence',
+        'status': status,
         'citations': citations,
         'explanations': list(explanations.values()),
     }
@@ -128,25 +146,32 @@ def _shared_terms(claim, query_terms):
 
 
 def _specific_terms(text):
+    text = re.sub(r'\b(?:timed|times|timing|time) out\b', 'timeout', text, flags=re.I)
     present = ' '.join(match.group() for match in re.finditer(r'[a-z0-9_]+(?:[.-][a-z0-9_]+)*', text, re.I)
                        if not negated(text, match.start()))
-    return {term for term in tokens(present) if term not in GENERIC_TERMS
+    aliases = {'syncs': 'sync', 'warnings': 'warning'}
+    return {aliases.get(term, term) for term in tokens(present) if term not in GENERIC_TERMS
             and not term.startswith('concept:') and not VERSION_TERM.fullmatch(term)}
 
 
-def _supports_query(text, query_terms, query_errors):
+def _supports_query(text, query_terms, query_errors, identifier, percentages):
+    recorded_percentages = set(PERCENTAGE.findall(text))
+    if percentages and recorded_percentages and not percentages & recorded_percentages:
+        return False
     if query_errors:
         return bool(query_errors & set(extract_signals(text)['error_signatures']))
     shared = query_terms & _specific_terms(text)
+    if identifier and identifier.casefold() in shared:
+        return True
     # Short queries require full coverage. Longer tickets can include extra context.
     required = max(2, len(query_terms) if len(query_terms) <= 5 else (len(query_terms) + 1) // 2)
     return len(shared) >= required
 
 
-def _scope_conflicts(signals, record):
-    ticket_component = normalize_component(signals.get('component'))
+def _scope_conflicts(version, component, record):
+    ticket_component = normalize_component(component)
     record_component = normalize_component(record.get('component'))
-    ticket_version = version_family(signals.get('product_version'))
+    ticket_version = version_family(version)
     record_version = version_family(record.get('product_version'))
     return bool((ticket_component and record_component and ticket_component != record_component)
                 or (ticket_version and record_version and ticket_version != record_version))
