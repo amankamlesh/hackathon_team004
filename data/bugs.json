@@ -1,0 +1,2733 @@
+[
+  {
+    "bug_id": "BUG-3312",
+    "status": "closed",
+    "product_version": "v4.2",
+    "component": "gateway",
+    "symptoms": "Batch sync stalls at 80% with timeout warning on gateway nodes running v4.2.",
+    "error_signature": "thread pool exhaustion in gateway batch serializer",
+    "root_cause": "Fixed: gateway batch serializer thread-pool exhaustion in v4.2 caused batch sync stall at 80%",
+    "resolution_steps": [
+      "Upgrade to v4.2.1 or apply hotfix HF-2211",
+      "Increase serializer thread pool_size to 32 as an interim workaround",
+      "Set batch_timeout=600s until upgrade"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.2",
+      "batch",
+      "sync",
+      "stall",
+      "timeout",
+      "thread pool",
+      "exhaustion",
+      "serializer",
+      "hotfix"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-8934"
+    ],
+    "created_date": "2026-10-04"
+  },
+  {
+    "bug_id": "BUG-3401",
+    "status": "open",
+    "product_version": "v4.0",
+    "component": "batch_worker",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-BATCH_WORKER-8613",
+    "root_cause": "Code defect in batch_worker module for v4.0",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9179"
+    ],
+    "created_date": "2026-07-31"
+  },
+  {
+    "bug_id": "BUG-3402",
+    "status": "closed",
+    "product_version": "v4.2",
+    "component": "api_gateway",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-API_GATEWAY-3979",
+    "root_cause": "Code defect in api_gateway module for v4.2",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9128"
+    ],
+    "created_date": "2026-06-19"
+  },
+  {
+    "bug_id": "BUG-3403",
+    "status": "open",
+    "product_version": "v4.2",
+    "component": "billing",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-BILLING-5526",
+    "root_cause": "Code defect in billing module for v4.2",
+    "resolution_steps": [
+      "Patch billing service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9102"
+    ],
+    "created_date": "2026-01-31"
+  },
+  {
+    "bug_id": "BUG-3404",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "batch_worker",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-BATCH_WORKER-4937",
+    "root_cause": "Code defect in batch_worker module for v4.0",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9183"
+    ],
+    "created_date": "2026-03-27"
+  },
+  {
+    "bug_id": "BUG-3405",
+    "status": "closed",
+    "product_version": "v4.3",
+    "component": "notification",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-NOTIFICATION-4630",
+    "root_cause": "Code defect in notification module for v4.3",
+    "resolution_steps": [
+      "Patch notification service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9189"
+    ],
+    "created_date": "2026-07-05"
+  },
+  {
+    "bug_id": "BUG-3406",
+    "status": "under_investigation",
+    "product_version": "v4.2",
+    "component": "batch_worker",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-BATCH_WORKER-9698",
+    "root_cause": "Code defect in batch_worker module for v4.2",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9155"
+    ],
+    "created_date": "2026-04-04"
+  },
+  {
+    "bug_id": "BUG-3407",
+    "status": "resolved",
+    "product_version": "v4.2",
+    "component": "billing",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-BILLING-5118",
+    "root_cause": "Code defect in billing module for v4.2",
+    "resolution_steps": [
+      "Patch billing service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9116"
+    ],
+    "created_date": "2026-06-29"
+  },
+  {
+    "bug_id": "BUG-3408",
+    "status": "closed",
+    "product_version": "v4.2",
+    "component": "batch_worker",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-BATCH_WORKER-4545",
+    "root_cause": "Code defect in batch_worker module for v4.2",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9136"
+    ],
+    "created_date": "2026-08-26"
+  },
+  {
+    "bug_id": "BUG-3409",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "export",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-EXPORT-6912",
+    "root_cause": "Code defect in export module for v4.0",
+    "resolution_steps": [
+      "Patch export service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9139"
+    ],
+    "created_date": "2026-08-08"
+  },
+  {
+    "bug_id": "BUG-3410",
+    "status": "under_investigation",
+    "product_version": "v5.0",
+    "component": "gateway",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-GATEWAY-1745",
+    "root_cause": "Code defect in gateway module for v5.0",
+    "resolution_steps": [
+      "Patch gateway service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9171"
+    ],
+    "created_date": "2026-07-15"
+  },
+  {
+    "bug_id": "BUG-3411",
+    "status": "fix_in_progress",
+    "product_version": "v5.0",
+    "component": "export",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-EXPORT-1200",
+    "root_cause": "Code defect in export module for v5.0",
+    "resolution_steps": [
+      "Patch export service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9137"
+    ],
+    "created_date": "2026-10-11"
+  },
+  {
+    "bug_id": "BUG-3412",
+    "status": "resolved",
+    "product_version": "v4.3",
+    "component": "notification",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-NOTIFICATION-1841",
+    "root_cause": "Code defect in notification module for v4.3",
+    "resolution_steps": [
+      "Patch notification service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9162"
+    ],
+    "created_date": "2026-08-30"
+  },
+  {
+    "bug_id": "BUG-3413",
+    "status": "resolved",
+    "product_version": "v4.0",
+    "component": "auth",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-AUTH-1878",
+    "root_cause": "Code defect in auth module for v4.0",
+    "resolution_steps": [
+      "Patch auth service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9120"
+    ],
+    "created_date": "2026-10-26"
+  },
+  {
+    "bug_id": "BUG-3414",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "export",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-EXPORT-7818",
+    "root_cause": "Code defect in export module for v4.0",
+    "resolution_steps": [
+      "Patch export service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9177"
+    ],
+    "created_date": "2026-02-20"
+  },
+  {
+    "bug_id": "BUG-3415",
+    "status": "resolved",
+    "product_version": "v4.4",
+    "component": "batch_worker",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-BATCH_WORKER-5871",
+    "root_cause": "Code defect in batch_worker module for v4.4",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9155"
+    ],
+    "created_date": "2026-04-20"
+  },
+  {
+    "bug_id": "BUG-3416",
+    "status": "under_investigation",
+    "product_version": "v4.4",
+    "component": "export",
+    "symptoms": "Thread-pool exhaustion in export serializer",
+    "error_signature": "ERR-EXPORT-2625",
+    "root_cause": "Code defect in export module for v4.4",
+    "resolution_steps": [
+      "Patch export service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9181"
+    ],
+    "created_date": "2026-01-24"
+  },
+  {
+    "bug_id": "BUG-3417",
+    "status": "closed",
+    "product_version": "v4.2",
+    "component": "batch_worker",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-BATCH_WORKER-3847",
+    "root_cause": "Code defect in batch_worker module for v4.2",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9110"
+    ],
+    "created_date": "2026-08-02"
+  },
+  {
+    "bug_id": "BUG-3418",
+    "status": "resolved",
+    "product_version": "v4.0",
+    "component": "storage",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-STORAGE-8699",
+    "root_cause": "Code defect in storage module for v4.0",
+    "resolution_steps": [
+      "Patch storage service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9105"
+    ],
+    "created_date": "2025-12-15"
+  },
+  {
+    "bug_id": "BUG-3419",
+    "status": "open",
+    "product_version": "v4.2",
+    "component": "batch_worker",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-BATCH_WORKER-4824",
+    "root_cause": "Code defect in batch_worker module for v4.2",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9181"
+    ],
+    "created_date": "2026-10-27"
+  },
+  {
+    "bug_id": "BUG-3420",
+    "status": "closed",
+    "product_version": "v4.3",
+    "component": "batch_worker",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-BATCH_WORKER-3441",
+    "root_cause": "Code defect in batch_worker module for v4.3",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9119"
+    ],
+    "created_date": "2026-01-05"
+  },
+  {
+    "bug_id": "BUG-3421",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "auth",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-AUTH-5728",
+    "root_cause": "Code defect in auth module for v4.0",
+    "resolution_steps": [
+      "Patch auth service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9116"
+    ],
+    "created_date": "2026-02-01"
+  },
+  {
+    "bug_id": "BUG-3422",
+    "status": "open",
+    "product_version": "v5.0",
+    "component": "notification",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-NOTIFICATION-9199",
+    "root_cause": "Code defect in notification module for v5.0",
+    "resolution_steps": [
+      "Patch notification service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9164"
+    ],
+    "created_date": "2026-07-16"
+  },
+  {
+    "bug_id": "BUG-3423",
+    "status": "under_investigation",
+    "product_version": "v4.0",
+    "component": "notification",
+    "symptoms": "Thread-pool exhaustion in notification serializer",
+    "error_signature": "ERR-NOTIFICATION-6280",
+    "root_cause": "Code defect in notification module for v4.0",
+    "resolution_steps": [
+      "Patch notification service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9133"
+    ],
+    "created_date": "2026-04-25"
+  },
+  {
+    "bug_id": "BUG-3424",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "gateway",
+    "symptoms": "Thread-pool exhaustion in gateway serializer",
+    "error_signature": "ERR-GATEWAY-5415",
+    "root_cause": "Code defect in gateway module for v4.0",
+    "resolution_steps": [
+      "Patch gateway service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9106"
+    ],
+    "created_date": "2025-11-06"
+  },
+  {
+    "bug_id": "BUG-3425",
+    "status": "under_investigation",
+    "product_version": "v4.3",
+    "component": "storage",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-STORAGE-3973",
+    "root_cause": "Code defect in storage module for v4.3",
+    "resolution_steps": [
+      "Patch storage service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9156"
+    ],
+    "created_date": "2026-07-13"
+  },
+  {
+    "bug_id": "BUG-3426",
+    "status": "resolved",
+    "product_version": "v4.0",
+    "component": "notification",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-NOTIFICATION-6460",
+    "root_cause": "Code defect in notification module for v4.0",
+    "resolution_steps": [
+      "Patch notification service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9186"
+    ],
+    "created_date": "2026-05-07"
+  },
+  {
+    "bug_id": "BUG-3427",
+    "status": "open",
+    "product_version": "v4.1",
+    "component": "auth",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-AUTH-9117",
+    "root_cause": "Code defect in auth module for v4.1",
+    "resolution_steps": [
+      "Patch auth service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9185"
+    ],
+    "created_date": "2025-12-12"
+  },
+  {
+    "bug_id": "BUG-3428",
+    "status": "closed",
+    "product_version": "v4.4",
+    "component": "api_gateway",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-API_GATEWAY-6153",
+    "root_cause": "Code defect in api_gateway module for v4.4",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9142"
+    ],
+    "created_date": "2026-10-18"
+  },
+  {
+    "bug_id": "BUG-3429",
+    "status": "under_investigation",
+    "product_version": "v4.3",
+    "component": "auth",
+    "symptoms": "Thread-pool exhaustion in auth serializer",
+    "error_signature": "ERR-AUTH-9889",
+    "root_cause": "Code defect in auth module for v4.3",
+    "resolution_steps": [
+      "Patch auth service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9153"
+    ],
+    "created_date": "2025-12-31"
+  },
+  {
+    "bug_id": "BUG-3430",
+    "status": "under_investigation",
+    "product_version": "v4.1",
+    "component": "gateway",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-GATEWAY-9167",
+    "root_cause": "Code defect in gateway module for v4.1",
+    "resolution_steps": [
+      "Patch gateway service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9198"
+    ],
+    "created_date": "2026-01-18"
+  },
+  {
+    "bug_id": "BUG-3431",
+    "status": "open",
+    "product_version": "v4.1",
+    "component": "gateway",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-GATEWAY-8178",
+    "root_cause": "Code defect in gateway module for v4.1",
+    "resolution_steps": [
+      "Patch gateway service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9116"
+    ],
+    "created_date": "2026-07-08"
+  },
+  {
+    "bug_id": "BUG-3432",
+    "status": "under_investigation",
+    "product_version": "v5.0",
+    "component": "gateway",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-GATEWAY-3594",
+    "root_cause": "Code defect in gateway module for v5.0",
+    "resolution_steps": [
+      "Patch gateway service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9171"
+    ],
+    "created_date": "2025-12-04"
+  },
+  {
+    "bug_id": "BUG-3433",
+    "status": "resolved",
+    "product_version": "v4.4",
+    "component": "gateway",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-GATEWAY-2858",
+    "root_cause": "Code defect in gateway module for v4.4",
+    "resolution_steps": [
+      "Patch gateway service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9116"
+    ],
+    "created_date": "2026-08-09"
+  },
+  {
+    "bug_id": "BUG-3434",
+    "status": "open",
+    "product_version": "v4.3",
+    "component": "storage",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-STORAGE-8905",
+    "root_cause": "Code defect in storage module for v4.3",
+    "resolution_steps": [
+      "Patch storage service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9132"
+    ],
+    "created_date": "2026-05-04"
+  },
+  {
+    "bug_id": "BUG-3435",
+    "status": "fix_in_progress",
+    "product_version": "v4.4",
+    "component": "notification",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-NOTIFICATION-9327",
+    "root_cause": "Code defect in notification module for v4.4",
+    "resolution_steps": [
+      "Patch notification service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9109"
+    ],
+    "created_date": "2026-08-27"
+  },
+  {
+    "bug_id": "BUG-3436",
+    "status": "open",
+    "product_version": "v4.3",
+    "component": "export",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-EXPORT-5634",
+    "root_cause": "Code defect in export module for v4.3",
+    "resolution_steps": [
+      "Patch export service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9176"
+    ],
+    "created_date": "2026-12-01"
+  },
+  {
+    "bug_id": "BUG-3437",
+    "status": "resolved",
+    "product_version": "v4.1",
+    "component": "notification",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-NOTIFICATION-6446",
+    "root_cause": "Code defect in notification module for v4.1",
+    "resolution_steps": [
+      "Patch notification service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9198"
+    ],
+    "created_date": "2026-06-09"
+  },
+  {
+    "bug_id": "BUG-3438",
+    "status": "open",
+    "product_version": "v4.3",
+    "component": "api_gateway",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-API_GATEWAY-4912",
+    "root_cause": "Code defect in api_gateway module for v4.3",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9150"
+    ],
+    "created_date": "2025-12-10"
+  },
+  {
+    "bug_id": "BUG-3439",
+    "status": "closed",
+    "product_version": "v4.3",
+    "component": "batch_worker",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-BATCH_WORKER-8749",
+    "root_cause": "Code defect in batch_worker module for v4.3",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9150"
+    ],
+    "created_date": "2025-11-16"
+  },
+  {
+    "bug_id": "BUG-3440",
+    "status": "closed",
+    "product_version": "v4.3",
+    "component": "storage",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-STORAGE-6439",
+    "root_cause": "Code defect in storage module for v4.3",
+    "resolution_steps": [
+      "Patch storage service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9157"
+    ],
+    "created_date": "2026-03-20"
+  },
+  {
+    "bug_id": "BUG-3441",
+    "status": "resolved",
+    "product_version": "v4.4",
+    "component": "auth",
+    "symptoms": "Thread-pool exhaustion in auth serializer",
+    "error_signature": "ERR-AUTH-3361",
+    "root_cause": "Code defect in auth module for v4.4",
+    "resolution_steps": [
+      "Patch auth service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9184"
+    ],
+    "created_date": "2025-11-28"
+  },
+  {
+    "bug_id": "BUG-3442",
+    "status": "resolved",
+    "product_version": "v4.0",
+    "component": "storage",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-STORAGE-7512",
+    "root_cause": "Code defect in storage module for v4.0",
+    "resolution_steps": [
+      "Patch storage service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9143"
+    ],
+    "created_date": "2026-06-12"
+  },
+  {
+    "bug_id": "BUG-3443",
+    "status": "resolved",
+    "product_version": "v4.2",
+    "component": "api_gateway",
+    "symptoms": "Thread-pool exhaustion in api_gateway serializer",
+    "error_signature": "ERR-API_GATEWAY-2121",
+    "root_cause": "Code defect in api_gateway module for v4.2",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9181"
+    ],
+    "created_date": "2026-01-20"
+  },
+  {
+    "bug_id": "BUG-3444",
+    "status": "closed",
+    "product_version": "v4.1",
+    "component": "export",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-EXPORT-2646",
+    "root_cause": "Code defect in export module for v4.1",
+    "resolution_steps": [
+      "Patch export service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9122"
+    ],
+    "created_date": "2026-10-13"
+  },
+  {
+    "bug_id": "BUG-3445",
+    "status": "closed",
+    "product_version": "v4.0",
+    "component": "export",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-EXPORT-5806",
+    "root_cause": "Code defect in export module for v4.0",
+    "resolution_steps": [
+      "Patch export service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9148"
+    ],
+    "created_date": "2026-11-04"
+  },
+  {
+    "bug_id": "BUG-3446",
+    "status": "fix_in_progress",
+    "product_version": "v4.1",
+    "component": "api_gateway",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-API_GATEWAY-3950",
+    "root_cause": "Code defect in api_gateway module for v4.1",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9123"
+    ],
+    "created_date": "2026-02-16"
+  },
+  {
+    "bug_id": "BUG-3447",
+    "status": "resolved",
+    "product_version": "v4.4",
+    "component": "auth",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-AUTH-3344",
+    "root_cause": "Code defect in auth module for v4.4",
+    "resolution_steps": [
+      "Patch auth service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9160"
+    ],
+    "created_date": "2026-03-23"
+  },
+  {
+    "bug_id": "BUG-3448",
+    "status": "open",
+    "product_version": "v4.3",
+    "component": "export",
+    "symptoms": "Thread-pool exhaustion in export serializer",
+    "error_signature": "ERR-EXPORT-5712",
+    "root_cause": "Code defect in export module for v4.3",
+    "resolution_steps": [
+      "Patch export service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9121"
+    ],
+    "created_date": "2026-04-08"
+  },
+  {
+    "bug_id": "BUG-3449",
+    "status": "open",
+    "product_version": "v4.3",
+    "component": "auth",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-AUTH-7951",
+    "root_cause": "Code defect in auth module for v4.3",
+    "resolution_steps": [
+      "Patch auth service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9159"
+    ],
+    "created_date": "2026-01-09"
+  },
+  {
+    "bug_id": "BUG-3450",
+    "status": "resolved",
+    "product_version": "v4.1",
+    "component": "export",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-EXPORT-4886",
+    "root_cause": "Code defect in export module for v4.1",
+    "resolution_steps": [
+      "Patch export service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9174"
+    ],
+    "created_date": "2026-10-09"
+  },
+  {
+    "bug_id": "BUG-3451",
+    "status": "open",
+    "product_version": "v4.4",
+    "component": "billing",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-BILLING-7484",
+    "root_cause": "Code defect in billing module for v4.4",
+    "resolution_steps": [
+      "Patch billing service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9102"
+    ],
+    "created_date": "2026-11-21"
+  },
+  {
+    "bug_id": "BUG-3452",
+    "status": "resolved",
+    "product_version": "v4.4",
+    "component": "gateway",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-GATEWAY-4770",
+    "root_cause": "Code defect in gateway module for v4.4",
+    "resolution_steps": [
+      "Patch gateway service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9146"
+    ],
+    "created_date": "2025-10-31"
+  },
+  {
+    "bug_id": "BUG-3453",
+    "status": "fix_in_progress",
+    "product_version": "v5.0",
+    "component": "batch_worker",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-BATCH_WORKER-3240",
+    "root_cause": "Code defect in batch_worker module for v5.0",
+    "resolution_steps": [
+      "Patch batch_worker service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9181"
+    ],
+    "created_date": "2025-12-20"
+  },
+  {
+    "bug_id": "BUG-3454",
+    "status": "resolved",
+    "product_version": "v4.2",
+    "component": "gateway",
+    "symptoms": "Thread-pool exhaustion in gateway serializer",
+    "error_signature": "ERR-GATEWAY-6977",
+    "root_cause": "Code defect in gateway module for v4.2",
+    "resolution_steps": [
+      "Patch gateway service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9112"
+    ],
+    "created_date": "2026-02-09"
+  },
+  {
+    "bug_id": "BUG-3455",
+    "status": "resolved",
+    "product_version": "v4.2",
+    "component": "export",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-EXPORT-3165",
+    "root_cause": "Code defect in export module for v4.2",
+    "resolution_steps": [
+      "Patch export service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9147"
+    ],
+    "created_date": "2026-08-22"
+  },
+  {
+    "bug_id": "BUG-3456",
+    "status": "open",
+    "product_version": "v4.1",
+    "component": "export",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-EXPORT-6549",
+    "root_cause": "Code defect in export module for v4.1",
+    "resolution_steps": [
+      "Patch export service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9160"
+    ],
+    "created_date": "2026-07-04"
+  },
+  {
+    "bug_id": "BUG-3457",
+    "status": "fix_in_progress",
+    "product_version": "v4.1",
+    "component": "auth",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-AUTH-6992",
+    "root_cause": "Code defect in auth module for v4.1",
+    "resolution_steps": [
+      "Patch auth service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9151"
+    ],
+    "created_date": "2026-02-20"
+  },
+  {
+    "bug_id": "BUG-3458",
+    "status": "under_investigation",
+    "product_version": "v4.2",
+    "component": "gateway",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-GATEWAY-7038",
+    "root_cause": "Code defect in gateway module for v4.2",
+    "resolution_steps": [
+      "Patch gateway service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9175"
+    ],
+    "created_date": "2026-04-14"
+  },
+  {
+    "bug_id": "BUG-3459",
+    "status": "open",
+    "product_version": "v5.0",
+    "component": "api_gateway",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-API_GATEWAY-4830",
+    "root_cause": "Code defect in api_gateway module for v5.0",
+    "resolution_steps": [
+      "Patch api_gateway service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9104"
+    ],
+    "created_date": "2025-12-22"
+  },
+  {
+    "bug_id": "BUG-3460",
+    "status": "fix_in_progress",
+    "product_version": "v4.4",
+    "component": "billing",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-BILLING-8606",
+    "root_cause": "Code defect in billing module for v4.4",
+    "resolution_steps": [
+      "Patch billing service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9184"
+    ],
+    "created_date": "2026-01-11"
+  },
+  {
+    "bug_id": "BUG-3461",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "Thread-pool exhaustion in api_gateway serializer",
+    "error_signature": "ERR-API_GATEWAY-5986",
+    "root_cause": "Code defect in api_gateway module for v4.0",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9115"
+    ],
+    "created_date": "2026-11-13"
+  },
+  {
+    "bug_id": "BUG-3462",
+    "status": "under_investigation",
+    "product_version": "v4.1",
+    "component": "auth",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-AUTH-8432",
+    "root_cause": "Code defect in auth module for v4.1",
+    "resolution_steps": [
+      "Patch auth service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9186"
+    ],
+    "created_date": "2026-05-18"
+  },
+  {
+    "bug_id": "BUG-3463",
+    "status": "fix_in_progress",
+    "product_version": "v4.4",
+    "component": "api_gateway",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-API_GATEWAY-2622",
+    "root_cause": "Code defect in api_gateway module for v4.4",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9179"
+    ],
+    "created_date": "2026-01-01"
+  },
+  {
+    "bug_id": "BUG-3464",
+    "status": "closed",
+    "product_version": "v4.2",
+    "component": "api_gateway",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-API_GATEWAY-8264",
+    "root_cause": "Code defect in api_gateway module for v4.2",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9131"
+    ],
+    "created_date": "2026-08-13"
+  },
+  {
+    "bug_id": "BUG-3465",
+    "status": "open",
+    "product_version": "v4.0",
+    "component": "billing",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-BILLING-7523",
+    "root_cause": "Code defect in billing module for v4.0",
+    "resolution_steps": [
+      "Patch billing service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9125"
+    ],
+    "created_date": "2026-11-01"
+  },
+  {
+    "bug_id": "BUG-3466",
+    "status": "closed",
+    "product_version": "v4.3",
+    "component": "auth",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-AUTH-1349",
+    "root_cause": "Code defect in auth module for v4.3",
+    "resolution_steps": [
+      "Patch auth service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9143"
+    ],
+    "created_date": "2026-01-08"
+  },
+  {
+    "bug_id": "BUG-3467",
+    "status": "under_investigation",
+    "product_version": "v4.1",
+    "component": "batch_worker",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-BATCH_WORKER-4394",
+    "root_cause": "Code defect in batch_worker module for v4.1",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9128"
+    ],
+    "created_date": "2026-10-28"
+  },
+  {
+    "bug_id": "BUG-3468",
+    "status": "fix_in_progress",
+    "product_version": "v4.2",
+    "component": "batch_worker",
+    "symptoms": "Thread-pool exhaustion in batch_worker serializer",
+    "error_signature": "ERR-BATCH_WORKER-3370",
+    "root_cause": "Code defect in batch_worker module for v4.2",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9170"
+    ],
+    "created_date": "2026-07-14"
+  },
+  {
+    "bug_id": "BUG-3469",
+    "status": "closed",
+    "product_version": "v4.1",
+    "component": "export",
+    "symptoms": "Thread-pool exhaustion in export serializer",
+    "error_signature": "ERR-EXPORT-1243",
+    "root_cause": "Code defect in export module for v4.1",
+    "resolution_steps": [
+      "Patch export service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9131"
+    ],
+    "created_date": "2026-09-26"
+  },
+  {
+    "bug_id": "BUG-3470",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "billing",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-BILLING-3076",
+    "root_cause": "Code defect in billing module for v4.0",
+    "resolution_steps": [
+      "Patch billing service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9168"
+    ],
+    "created_date": "2026-11-06"
+  },
+  {
+    "bug_id": "BUG-3471",
+    "status": "closed",
+    "product_version": "v5.0",
+    "component": "auth",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-AUTH-6931",
+    "root_cause": "Code defect in auth module for v5.0",
+    "resolution_steps": [
+      "Patch auth service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9176"
+    ],
+    "created_date": "2026-04-17"
+  },
+  {
+    "bug_id": "BUG-3472",
+    "status": "under_investigation",
+    "product_version": "v4.3",
+    "component": "auth",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-AUTH-1710",
+    "root_cause": "Code defect in auth module for v4.3",
+    "resolution_steps": [
+      "Patch auth service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9139"
+    ],
+    "created_date": "2026-01-22"
+  },
+  {
+    "bug_id": "BUG-3473",
+    "status": "closed",
+    "product_version": "v5.0",
+    "component": "notification",
+    "symptoms": "Thread-pool exhaustion in notification serializer",
+    "error_signature": "ERR-NOTIFICATION-7580",
+    "root_cause": "Code defect in notification module for v5.0",
+    "resolution_steps": [
+      "Patch notification service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9188"
+    ],
+    "created_date": "2026-04-01"
+  },
+  {
+    "bug_id": "BUG-3474",
+    "status": "resolved",
+    "product_version": "v4.3",
+    "component": "auth",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-AUTH-6277",
+    "root_cause": "Code defect in auth module for v4.3",
+    "resolution_steps": [
+      "Patch auth service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9119"
+    ],
+    "created_date": "2026-10-22"
+  },
+  {
+    "bug_id": "BUG-3475",
+    "status": "open",
+    "product_version": "v4.1",
+    "component": "auth",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-AUTH-9692",
+    "root_cause": "Code defect in auth module for v4.1",
+    "resolution_steps": [
+      "Patch auth service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9159"
+    ],
+    "created_date": "2026-05-21"
+  },
+  {
+    "bug_id": "BUG-3476",
+    "status": "closed",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-API_GATEWAY-8398",
+    "root_cause": "Code defect in api_gateway module for v4.0",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9153"
+    ],
+    "created_date": "2026-04-26"
+  },
+  {
+    "bug_id": "BUG-3477",
+    "status": "resolved",
+    "product_version": "v4.3",
+    "component": "billing",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-BILLING-2557",
+    "root_cause": "Code defect in billing module for v4.3",
+    "resolution_steps": [
+      "Patch billing service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9155"
+    ],
+    "created_date": "2025-11-24"
+  },
+  {
+    "bug_id": "BUG-3478",
+    "status": "open",
+    "product_version": "v5.0",
+    "component": "billing",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-BILLING-8770",
+    "root_cause": "Code defect in billing module for v5.0",
+    "resolution_steps": [
+      "Patch billing service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9112"
+    ],
+    "created_date": "2026-09-15"
+  },
+  {
+    "bug_id": "BUG-3479",
+    "status": "resolved",
+    "product_version": "v4.0",
+    "component": "auth",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-AUTH-7105",
+    "root_cause": "Code defect in auth module for v4.0",
+    "resolution_steps": [
+      "Patch auth service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9172"
+    ],
+    "created_date": "2025-11-16"
+  },
+  {
+    "bug_id": "BUG-3480",
+    "status": "under_investigation",
+    "product_version": "v4.4",
+    "component": "gateway",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-GATEWAY-3002",
+    "root_cause": "Code defect in gateway module for v4.4",
+    "resolution_steps": [
+      "Patch gateway service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9146"
+    ],
+    "created_date": "2025-12-24"
+  },
+  {
+    "bug_id": "BUG-3481",
+    "status": "closed",
+    "product_version": "v5.0",
+    "component": "api_gateway",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-API_GATEWAY-6119",
+    "root_cause": "Code defect in api_gateway module for v5.0",
+    "resolution_steps": [
+      "Patch api_gateway service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9114"
+    ],
+    "created_date": "2026-01-29"
+  },
+  {
+    "bug_id": "BUG-3482",
+    "status": "resolved",
+    "product_version": "v4.1",
+    "component": "batch_worker",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-BATCH_WORKER-6736",
+    "root_cause": "Code defect in batch_worker module for v4.1",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9148"
+    ],
+    "created_date": "2026-10-08"
+  },
+  {
+    "bug_id": "BUG-3483",
+    "status": "under_investigation",
+    "product_version": "v4.2",
+    "component": "auth",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-AUTH-1430",
+    "root_cause": "Code defect in auth module for v4.2",
+    "resolution_steps": [
+      "Patch auth service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9185"
+    ],
+    "created_date": "2026-04-27"
+  },
+  {
+    "bug_id": "BUG-3484",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "export",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-EXPORT-6062",
+    "root_cause": "Code defect in export module for v4.0",
+    "resolution_steps": [
+      "Patch export service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9145"
+    ],
+    "created_date": "2025-12-08"
+  },
+  {
+    "bug_id": "BUG-3485",
+    "status": "fix_in_progress",
+    "product_version": "v4.1",
+    "component": "gateway",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-GATEWAY-3324",
+    "root_cause": "Code defect in gateway module for v4.1",
+    "resolution_steps": [
+      "Patch gateway service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9112"
+    ],
+    "created_date": "2026-10-28"
+  },
+  {
+    "bug_id": "BUG-3486",
+    "status": "resolved",
+    "product_version": "v4.3",
+    "component": "batch_worker",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-BATCH_WORKER-3578",
+    "root_cause": "Code defect in batch_worker module for v4.3",
+    "resolution_steps": [
+      "Patch batch_worker service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9140"
+    ],
+    "created_date": "2026-06-11"
+  },
+  {
+    "bug_id": "BUG-3487",
+    "status": "under_investigation",
+    "product_version": "v4.4",
+    "component": "billing",
+    "symptoms": "Session token revocation race condition",
+    "error_signature": "ERR-BILLING-3549",
+    "root_cause": "Code defect in billing module for v4.4",
+    "resolution_steps": [
+      "Patch billing service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9197"
+    ],
+    "created_date": "2026-11-06"
+  },
+  {
+    "bug_id": "BUG-3488",
+    "status": "closed",
+    "product_version": "v5.0",
+    "component": "gateway",
+    "symptoms": "Redis cluster connection timeout in token bucket filter",
+    "error_signature": "ERR-GATEWAY-7947",
+    "root_cause": "Code defect in gateway module for v5.0",
+    "resolution_steps": [
+      "Patch gateway service in v5.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v5.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9178"
+    ],
+    "created_date": "2026-04-20"
+  },
+  {
+    "bug_id": "BUG-3489",
+    "status": "open",
+    "product_version": "v4.3",
+    "component": "notification",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-NOTIFICATION-9394",
+    "root_cause": "Code defect in notification module for v4.3",
+    "resolution_steps": [
+      "Patch notification service in v4.3 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9145"
+    ],
+    "created_date": "2025-11-11"
+  },
+  {
+    "bug_id": "BUG-3490",
+    "status": "open",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "Clock skew between auth validator and identity provider",
+    "error_signature": "ERR-API_GATEWAY-6053",
+    "root_cause": "Code defect in api_gateway module for v4.0",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9129"
+    ],
+    "created_date": "2026-03-08"
+  },
+  {
+    "bug_id": "BUG-3491",
+    "status": "closed",
+    "product_version": "v4.4",
+    "component": "api_gateway",
+    "symptoms": "Thread-pool exhaustion in api_gateway serializer",
+    "error_signature": "ERR-API_GATEWAY-5938",
+    "root_cause": "Code defect in api_gateway module for v4.4",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9199"
+    ],
+    "created_date": "2026-08-20"
+  },
+  {
+    "bug_id": "BUG-3492",
+    "status": "open",
+    "product_version": "v4.2",
+    "component": "storage",
+    "symptoms": "Worker thread deadlock in SMTP socket pool",
+    "error_signature": "ERR-STORAGE-1126",
+    "root_cause": "Code defect in storage module for v4.2",
+    "resolution_steps": [
+      "Patch storage service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9196"
+    ],
+    "created_date": "2026-10-02"
+  },
+  {
+    "bug_id": "BUG-3493",
+    "status": "fix_in_progress",
+    "product_version": "v4.1",
+    "component": "api_gateway",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-API_GATEWAY-4770",
+    "root_cause": "Code defect in api_gateway module for v4.1",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9172"
+    ],
+    "created_date": "2026-03-05"
+  },
+  {
+    "bug_id": "BUG-3494",
+    "status": "resolved",
+    "product_version": "v4.0",
+    "component": "billing",
+    "symptoms": "Thread-pool exhaustion in billing serializer",
+    "error_signature": "ERR-BILLING-1307",
+    "root_cause": "Code defect in billing module for v4.0",
+    "resolution_steps": [
+      "Patch billing service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "draft",
+    "affected_cases": [
+      "CASE-9110"
+    ],
+    "created_date": "2026-04-23"
+  },
+  {
+    "bug_id": "BUG-3495",
+    "status": "resolved",
+    "product_version": "v4.4",
+    "component": "billing",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-BILLING-7843",
+    "root_cause": "Code defect in billing module for v4.4",
+    "resolution_steps": [
+      "Patch billing service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9115"
+    ],
+    "created_date": "2025-12-04"
+  },
+  {
+    "bug_id": "BUG-3496",
+    "status": "open",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-API_GATEWAY-8538",
+    "root_cause": "Code defect in api_gateway module for v4.0",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9112"
+    ],
+    "created_date": "2026-01-20"
+  },
+  {
+    "bug_id": "BUG-3497",
+    "status": "fix_in_progress",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "Async worker connection leak under sustained traffic",
+    "error_signature": "ERR-API_GATEWAY-7560",
+    "root_cause": "Code defect in api_gateway module for v4.0",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.0 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "unverified",
+    "affected_cases": [
+      "CASE-9111"
+    ],
+    "created_date": "2026-02-04"
+  },
+  {
+    "bug_id": "BUG-3498",
+    "status": "open",
+    "product_version": "v4.2",
+    "component": "api_gateway",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-API_GATEWAY-3754",
+    "root_cause": "Code defect in api_gateway module for v4.2",
+    "resolution_steps": [
+      "Patch api_gateway service in v4.2 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.2",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "confirmed",
+    "affected_cases": [
+      "CASE-9166"
+    ],
+    "created_date": "2026-06-15"
+  },
+  {
+    "bug_id": "BUG-3499",
+    "status": "under_investigation",
+    "product_version": "v4.4",
+    "component": "auth",
+    "symptoms": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "error_signature": "ERR-AUTH-6724",
+    "root_cause": "Code defect in auth module for v4.4",
+    "resolution_steps": [
+      "Patch auth service in v4.4 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.4",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "verified",
+    "affected_cases": [
+      "CASE-9194"
+    ],
+    "created_date": "2025-10-31"
+  },
+  {
+    "bug_id": "BUG-3500",
+    "status": "closed",
+    "product_version": "v4.1",
+    "component": "storage",
+    "symptoms": "File handle leak in export module under concurrent access",
+    "error_signature": "ERR-STORAGE-4232",
+    "root_cause": "Code defect in storage module for v4.1",
+    "resolution_steps": [
+      "Patch storage service in v4.1 release",
+      "Apply hotfix configuration workaround",
+      "Verify stability under load test"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.1",
+      "bug",
+      "defect",
+      "exhaustion",
+      "failure"
+    ],
+    "verification_status": "approved",
+    "affected_cases": [
+      "CASE-9178"
+    ],
+    "created_date": "2026-07-24"
+  }
+]

@@ -1,0 +1,779 @@
+[
+  {
+    "playbook_id": "PB-109",
+    "status": "approved",
+    "product_version": "v4.2",
+    "component": "gateway",
+    "title": "Gateway v4.2 batch sync stall / timeout mitigation",
+    "summary": "Mitigation runbook for batch sync stalls on gateway v4.2: thread pool sizing and timeout configuration.",
+    "actions": [
+      "Confirm symptom: batch sync stall percentage and timeout warning in logs",
+      "Increase gateway serializer thread pool_size to 32",
+      "Set batch_timeout=600s in gateway config",
+      "Rolling restart gateway nodes and verify sync completion"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.2",
+      "batch",
+      "sync",
+      "stall",
+      "timeout",
+      "thread pool",
+      "pool_size",
+      "mitigation"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [
+      "CASE-8934"
+    ],
+    "created_date": "2026-10-14"
+  },
+  {
+    "playbook_id": "PB-515",
+    "status": "approved",
+    "product_version": "v5.0",
+    "component": "storage",
+    "title": "Novel storage anomaly \u2014 diagnostic data collection",
+    "summary": "First-response diagnostic runbook for unexplained storage behavior on v5.0: data collection before escalation.",
+    "actions": [
+      "Capture storage service logs for the failure window",
+      "Record memory profiles and heap dumps",
+      "Collect environment details (version, config, recent changes)",
+      "Escalate to engineering with collected diagnostics"
+    ],
+    "match_keywords": [
+      "storage",
+      "v5.0",
+      "anomaly",
+      "diagnostic",
+      "memory",
+      "leak",
+      "escalation",
+      "data collection"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-11-13"
+  },
+  {
+    "playbook_id": "PB-201",
+    "status": "approved",
+    "product_version": "v5.0",
+    "component": "storage",
+    "title": "Troubleshooting and Mitigation for Storage in v5.0",
+    "summary": "Standard operating procedure for resolving storage anomalies on v5.0",
+    "actions": [
+      "Check storage log files for error traces",
+      "Adjust timeout and thread pool configuration for v5.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "storage",
+      "v5.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-202",
+    "status": "approved",
+    "product_version": "v4.1",
+    "component": "auth",
+    "title": "Troubleshooting and Mitigation for Auth in v4.1",
+    "summary": "Standard operating procedure for resolving auth anomalies on v4.1",
+    "actions": [
+      "Check auth log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.1",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-203",
+    "status": "approved",
+    "product_version": "v4.3",
+    "component": "notification",
+    "title": "Troubleshooting and Mitigation for Notification in v4.3",
+    "summary": "Standard operating procedure for resolving notification anomalies on v4.3",
+    "actions": [
+      "Check notification log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.3",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-204",
+    "status": "approved",
+    "product_version": "v5.0",
+    "component": "notification",
+    "title": "Troubleshooting and Mitigation for Notification in v5.0",
+    "summary": "Standard operating procedure for resolving notification anomalies on v5.0",
+    "actions": [
+      "Check notification log files for error traces",
+      "Adjust timeout and thread pool configuration for v5.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "notification",
+      "v5.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-205",
+    "status": "approved",
+    "product_version": "v5.0",
+    "component": "billing",
+    "title": "Troubleshooting and Mitigation for Billing in v5.0",
+    "summary": "Standard operating procedure for resolving billing anomalies on v5.0",
+    "actions": [
+      "Check billing log files for error traces",
+      "Adjust timeout and thread pool configuration for v5.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "billing",
+      "v5.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-206",
+    "status": "approved",
+    "product_version": "v4.1",
+    "component": "billing",
+    "title": "Troubleshooting and Mitigation for Billing in v4.1",
+    "summary": "Standard operating procedure for resolving billing anomalies on v4.1",
+    "actions": [
+      "Check billing log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.1",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.1",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-207",
+    "status": "approved",
+    "product_version": "v4.0",
+    "component": "notification",
+    "title": "Troubleshooting and Mitigation for Notification in v4.0",
+    "summary": "Standard operating procedure for resolving notification anomalies on v4.0",
+    "actions": [
+      "Check notification log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-208",
+    "status": "approved",
+    "product_version": "v4.3",
+    "component": "notification",
+    "title": "Troubleshooting and Mitigation for Notification in v4.3",
+    "summary": "Standard operating procedure for resolving notification anomalies on v4.3",
+    "actions": [
+      "Check notification log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.3",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-209",
+    "status": "approved",
+    "product_version": "v4.2",
+    "component": "export",
+    "title": "Troubleshooting and Mitigation for Export in v4.2",
+    "summary": "Standard operating procedure for resolving export anomalies on v4.2",
+    "actions": [
+      "Check export log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.2",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.2",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-210",
+    "status": "approved",
+    "product_version": "v4.2",
+    "component": "gateway",
+    "title": "Troubleshooting and Mitigation for Gateway in v4.2",
+    "summary": "Standard operating procedure for resolving gateway anomalies on v4.2",
+    "actions": [
+      "Check gateway log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.2",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.2",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-211",
+    "status": "approved",
+    "product_version": "v4.2",
+    "component": "auth",
+    "title": "Troubleshooting and Mitigation for Auth in v4.2",
+    "summary": "Standard operating procedure for resolving auth anomalies on v4.2",
+    "actions": [
+      "Check auth log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.2",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.2",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-212",
+    "status": "approved",
+    "product_version": "v4.3",
+    "component": "notification",
+    "title": "Troubleshooting and Mitigation for Notification in v4.3",
+    "summary": "Standard operating procedure for resolving notification anomalies on v4.3",
+    "actions": [
+      "Check notification log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.3",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-213",
+    "status": "approved",
+    "product_version": "v4.0",
+    "component": "gateway",
+    "title": "Troubleshooting and Mitigation for Gateway in v4.0",
+    "summary": "Standard operating procedure for resolving gateway anomalies on v4.0",
+    "actions": [
+      "Check gateway log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-214",
+    "status": "approved",
+    "product_version": "v4.2",
+    "component": "billing",
+    "title": "Troubleshooting and Mitigation for Billing in v4.2",
+    "summary": "Standard operating procedure for resolving billing anomalies on v4.2",
+    "actions": [
+      "Check billing log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.2",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.2",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-215",
+    "status": "approved",
+    "product_version": "v5.0",
+    "component": "auth",
+    "title": "Troubleshooting and Mitigation for Auth in v5.0",
+    "summary": "Standard operating procedure for resolving auth anomalies on v5.0",
+    "actions": [
+      "Check auth log files for error traces",
+      "Adjust timeout and thread pool configuration for v5.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "auth",
+      "v5.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-216",
+    "status": "approved",
+    "product_version": "v4.4",
+    "component": "auth",
+    "title": "Troubleshooting and Mitigation for Auth in v4.4",
+    "summary": "Standard operating procedure for resolving auth anomalies on v4.4",
+    "actions": [
+      "Check auth log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.4",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.4",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-217",
+    "status": "approved",
+    "product_version": "v4.3",
+    "component": "api_gateway",
+    "title": "Troubleshooting and Mitigation for Api_Gateway in v4.3",
+    "summary": "Standard operating procedure for resolving api_gateway anomalies on v4.3",
+    "actions": [
+      "Check api_gateway log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.3",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.3",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-218",
+    "status": "approved",
+    "product_version": "v4.3",
+    "component": "gateway",
+    "title": "Troubleshooting and Mitigation for Gateway in v4.3",
+    "summary": "Standard operating procedure for resolving gateway anomalies on v4.3",
+    "actions": [
+      "Check gateway log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.3",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.3",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-219",
+    "status": "approved",
+    "product_version": "v4.2",
+    "component": "batch_worker",
+    "title": "Troubleshooting and Mitigation for Batch_Worker in v4.2",
+    "summary": "Standard operating procedure for resolving batch_worker anomalies on v4.2",
+    "actions": [
+      "Check batch_worker log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.2",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.2",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-220",
+    "status": "approved",
+    "product_version": "v4.4",
+    "component": "notification",
+    "title": "Troubleshooting and Mitigation for Notification in v4.4",
+    "summary": "Standard operating procedure for resolving notification anomalies on v4.4",
+    "actions": [
+      "Check notification log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.4",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.4",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-221",
+    "status": "approved",
+    "product_version": "v4.0",
+    "component": "storage",
+    "title": "Troubleshooting and Mitigation for Storage in v4.0",
+    "summary": "Standard operating procedure for resolving storage anomalies on v4.0",
+    "actions": [
+      "Check storage log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-222",
+    "status": "approved",
+    "product_version": "v4.0",
+    "component": "notification",
+    "title": "Troubleshooting and Mitigation for Notification in v4.0",
+    "summary": "Standard operating procedure for resolving notification anomalies on v4.0",
+    "actions": [
+      "Check notification log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-223",
+    "status": "approved",
+    "product_version": "v5.0",
+    "component": "billing",
+    "title": "Troubleshooting and Mitigation for Billing in v5.0",
+    "summary": "Standard operating procedure for resolving billing anomalies on v5.0",
+    "actions": [
+      "Check billing log files for error traces",
+      "Adjust timeout and thread pool configuration for v5.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "billing",
+      "v5.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-224",
+    "status": "approved",
+    "product_version": "v4.4",
+    "component": "auth",
+    "title": "Troubleshooting and Mitigation for Auth in v4.4",
+    "summary": "Standard operating procedure for resolving auth anomalies on v4.4",
+    "actions": [
+      "Check auth log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.4",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.4",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-225",
+    "status": "approved",
+    "product_version": "v4.0",
+    "component": "storage",
+    "title": "Troubleshooting and Mitigation for Storage in v4.0",
+    "summary": "Standard operating procedure for resolving storage anomalies on v4.0",
+    "actions": [
+      "Check storage log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-226",
+    "status": "approved",
+    "product_version": "v5.0",
+    "component": "batch_worker",
+    "title": "Troubleshooting and Mitigation for Batch_Worker in v5.0",
+    "summary": "Standard operating procedure for resolving batch_worker anomalies on v5.0",
+    "actions": [
+      "Check batch_worker log files for error traces",
+      "Adjust timeout and thread pool configuration for v5.0",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v5.0",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-227",
+    "status": "approved",
+    "product_version": "v4.3",
+    "component": "notification",
+    "title": "Troubleshooting and Mitigation for Notification in v4.3",
+    "summary": "Standard operating procedure for resolving notification anomalies on v4.3",
+    "actions": [
+      "Check notification log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.3",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-228",
+    "status": "approved",
+    "product_version": "v4.2",
+    "component": "storage",
+    "title": "Troubleshooting and Mitigation for Storage in v4.2",
+    "summary": "Standard operating procedure for resolving storage anomalies on v4.2",
+    "actions": [
+      "Check storage log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.2",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.2",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-229",
+    "status": "approved",
+    "product_version": "v4.2",
+    "component": "billing",
+    "title": "Troubleshooting and Mitigation for Billing in v4.2",
+    "summary": "Standard operating procedure for resolving billing anomalies on v4.2",
+    "actions": [
+      "Check billing log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.2",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.2",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  },
+  {
+    "playbook_id": "PB-230",
+    "status": "approved",
+    "product_version": "v4.3",
+    "component": "api_gateway",
+    "title": "Troubleshooting and Mitigation for Api_Gateway in v4.3",
+    "summary": "Standard operating procedure for resolving api_gateway anomalies on v4.3",
+    "actions": [
+      "Check api_gateway log files for error traces",
+      "Adjust timeout and thread pool configuration for v4.3",
+      "Verify service recovery and monitor metrics"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.3",
+      "playbook",
+      "mitigation",
+      "troubleshooting",
+      "runbook"
+    ],
+    "verification_status": "approved",
+    "applicable_cases": [],
+    "created_date": "2026-05-17"
+  }
+]

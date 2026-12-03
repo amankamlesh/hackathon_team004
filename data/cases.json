@@ -1,0 +1,2654 @@
+[
+  {
+    "case_id": "CASE-8934",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.2",
+    "component": "gateway",
+    "symptoms": "Nightly batch sync stalls at 80% with a timeout warning after upgrading gateway nodes; CPU and memory look normal.",
+    "error_signature": "thread pool exhaustion in gateway batch serializer",
+    "root_cause": "Gateway serializer thread pool too small for v4.2 batch loads; upgrade changed default concurrency",
+    "resolution_steps": [
+      "Increase gateway serializer thread pool_size to 32",
+      "Apply timeout mitigation config (batch_timeout=600s)",
+      "Rolling restart of gateway nodes"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.2",
+      "batch",
+      "sync",
+      "stall",
+      "timeout",
+      "thread pool",
+      "serializer"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-10-19"
+  },
+  {
+    "case_id": "CASE-9055",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.3",
+    "component": "gateway",
+    "symptoms": "Intermittent sync failures with connection reset on gateway nodes under sustained traffic.",
+    "error_signature": "async worker connection leak under sustained traffic",
+    "root_cause": "under investigation \u2014 suspected async worker connection leak",
+    "resolution_steps": [
+      "Collect gateway ingress connection logs",
+      "Capture netstat snapshots during failure window"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.3",
+      "sync",
+      "failure",
+      "connection reset",
+      "intermittent",
+      "worker"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-11-30"
+  },
+  {
+    "case_id": "CASE-9101",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.0",
+    "component": "auth",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying auth failure mode in v4.0",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-11-20"
+  },
+  {
+    "case_id": "CASE-9102",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v5.0",
+    "component": "auth",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying auth failure mode in v5.0",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-11-17"
+  },
+  {
+    "case_id": "CASE-9103",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v4.1",
+    "component": "auth",
+    "symptoms": "batch sync stalls at 95% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in auth serializer",
+    "root_cause": "Underlying auth failure mode in v4.1",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-08-23"
+  },
+  {
+    "case_id": "CASE-9104",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.1",
+    "component": "api_gateway",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying api_gateway failure mode in v4.1",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-11-09"
+  },
+  {
+    "case_id": "CASE-9105",
+    "status": "resolved",
+    "severity": "S4",
+    "product_version": "v5.0",
+    "component": "storage",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying storage failure mode in v5.0",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-08-14"
+  },
+  {
+    "case_id": "CASE-9106",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.0",
+    "component": "billing",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying billing failure mode in v4.0",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-09-25"
+  },
+  {
+    "case_id": "CASE-9107",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.4",
+    "component": "billing",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying billing failure mode in v4.4",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-09-30"
+  },
+  {
+    "case_id": "CASE-9108",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying api_gateway failure mode in v4.0",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-08-26"
+  },
+  {
+    "case_id": "CASE-9109",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.0",
+    "component": "auth",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying auth failure mode in v4.0",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-15"
+  },
+  {
+    "case_id": "CASE-9110",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v4.3",
+    "component": "auth",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying auth failure mode in v4.3",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-05-27"
+  },
+  {
+    "case_id": "CASE-9111",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.1",
+    "component": "billing",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying billing failure mode in v4.1",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-11-24"
+  },
+  {
+    "case_id": "CASE-9112",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.1",
+    "component": "batch_worker",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying batch_worker failure mode in v4.1",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-08-12"
+  },
+  {
+    "case_id": "CASE-9113",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.0",
+    "component": "billing",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying billing failure mode in v4.0",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-07-18"
+  },
+  {
+    "case_id": "CASE-9114",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.1",
+    "component": "auth",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying auth failure mode in v4.1",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-06"
+  },
+  {
+    "case_id": "CASE-9115",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.1",
+    "component": "notification",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying notification failure mode in v4.1",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-03-02"
+  },
+  {
+    "case_id": "CASE-9116",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v5.0",
+    "component": "export",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying export failure mode in v5.0",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-08-12"
+  },
+  {
+    "case_id": "CASE-9117",
+    "status": "resolved",
+    "severity": "S4",
+    "product_version": "v4.4",
+    "component": "storage",
+    "symptoms": "batch sync stalls at 70% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in storage serializer",
+    "root_cause": "Underlying storage failure mode in v4.4",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-09-15"
+  },
+  {
+    "case_id": "CASE-9118",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v5.0",
+    "component": "storage",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying storage failure mode in v5.0",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-05-21"
+  },
+  {
+    "case_id": "CASE-9119",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v4.4",
+    "component": "notification",
+    "symptoms": "batch sync stalls at 70% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in notification serializer",
+    "root_cause": "Underlying notification failure mode in v4.4",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-12-18"
+  },
+  {
+    "case_id": "CASE-9120",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "export",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying export failure mode in v5.0",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-09-13"
+  },
+  {
+    "case_id": "CASE-9121",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v4.0",
+    "component": "notification",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying notification failure mode in v4.0",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-08-22"
+  },
+  {
+    "case_id": "CASE-9122",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "auth",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying auth failure mode in v5.0",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-05-25"
+  },
+  {
+    "case_id": "CASE-9123",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.4",
+    "component": "storage",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying storage failure mode in v4.4",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-11-23"
+  },
+  {
+    "case_id": "CASE-9124",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.2",
+    "component": "auth",
+    "symptoms": "batch sync stalls at 80% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in auth serializer",
+    "root_cause": "Underlying auth failure mode in v4.2",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-09"
+  },
+  {
+    "case_id": "CASE-9125",
+    "status": "resolved",
+    "severity": "S4",
+    "product_version": "v4.0",
+    "component": "auth",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying auth failure mode in v4.0",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-12-30"
+  },
+  {
+    "case_id": "CASE-9126",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.4",
+    "component": "notification",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying notification failure mode in v4.4",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-08-14"
+  },
+  {
+    "case_id": "CASE-9127",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "batch_worker",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying batch_worker failure mode in v5.0",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-08-29"
+  },
+  {
+    "case_id": "CASE-9128",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.0",
+    "component": "notification",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying notification failure mode in v4.0",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-11-22"
+  },
+  {
+    "case_id": "CASE-9129",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.4",
+    "component": "batch_worker",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying batch_worker failure mode in v4.4",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-08-07"
+  },
+  {
+    "case_id": "CASE-9130",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.0",
+    "component": "auth",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying auth failure mode in v4.0",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-12-25"
+  },
+  {
+    "case_id": "CASE-9131",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v4.1",
+    "component": "notification",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying notification failure mode in v4.1",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-10-27"
+  },
+  {
+    "case_id": "CASE-9132",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.3",
+    "component": "notification",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying notification failure mode in v4.3",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-06-04"
+  },
+  {
+    "case_id": "CASE-9133",
+    "status": "resolved",
+    "severity": "S4",
+    "product_version": "v4.3",
+    "component": "api_gateway",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying api_gateway failure mode in v4.3",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-05-10"
+  },
+  {
+    "case_id": "CASE-9134",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.0",
+    "component": "billing",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying billing failure mode in v4.0",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-04-17"
+  },
+  {
+    "case_id": "CASE-9135",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.3",
+    "component": "storage",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying storage failure mode in v4.3",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-11"
+  },
+  {
+    "case_id": "CASE-9136",
+    "status": "resolved",
+    "severity": "S1",
+    "product_version": "v4.3",
+    "component": "auth",
+    "symptoms": "batch sync stalls at 70% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in auth serializer",
+    "root_cause": "Underlying auth failure mode in v4.3",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-08-15"
+  },
+  {
+    "case_id": "CASE-9137",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.1",
+    "component": "batch_worker",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying batch_worker failure mode in v4.1",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-09-16"
+  },
+  {
+    "case_id": "CASE-9138",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "batch sync stalls at 90% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in api_gateway serializer",
+    "root_cause": "Underlying api_gateway failure mode in v4.0",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-07-20"
+  },
+  {
+    "case_id": "CASE-9139",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.2",
+    "component": "notification",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying notification failure mode in v4.2",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-08-27"
+  },
+  {
+    "case_id": "CASE-9140",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.1",
+    "component": "export",
+    "symptoms": "batch sync stalls at 85% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in export serializer",
+    "root_cause": "Underlying export failure mode in v4.1",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-11-03"
+  },
+  {
+    "case_id": "CASE-9141",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.4",
+    "component": "gateway",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying gateway failure mode in v4.4",
+    "resolution_steps": [
+      "Review gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-07-29"
+  },
+  {
+    "case_id": "CASE-9142",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.1",
+    "component": "auth",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying auth failure mode in v4.1",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-05-10"
+  },
+  {
+    "case_id": "CASE-9143",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v4.4",
+    "component": "auth",
+    "symptoms": "batch sync stalls at 95% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in auth serializer",
+    "root_cause": "Underlying auth failure mode in v4.4",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-10-22"
+  },
+  {
+    "case_id": "CASE-9144",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "api_gateway",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying api_gateway failure mode in v5.0",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-08-02"
+  },
+  {
+    "case_id": "CASE-9145",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.3",
+    "component": "export",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying export failure mode in v4.3",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-08-14"
+  },
+  {
+    "case_id": "CASE-9146",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.0",
+    "component": "auth",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying auth failure mode in v4.0",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-03-02"
+  },
+  {
+    "case_id": "CASE-9147",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.4",
+    "component": "batch_worker",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying batch_worker failure mode in v4.4",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-08"
+  },
+  {
+    "case_id": "CASE-9148",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.2",
+    "component": "batch_worker",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying batch_worker failure mode in v4.2",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-12-07"
+  },
+  {
+    "case_id": "CASE-9149",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.4",
+    "component": "export",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying export failure mode in v4.4",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-08-09"
+  },
+  {
+    "case_id": "CASE-9150",
+    "status": "resolved",
+    "severity": "S1",
+    "product_version": "v4.2",
+    "component": "storage",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying storage failure mode in v4.2",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-07-11"
+  },
+  {
+    "case_id": "CASE-9151",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "batch_worker",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying batch_worker failure mode in v5.0",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-03-27"
+  },
+  {
+    "case_id": "CASE-9152",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.0",
+    "component": "export",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying export failure mode in v4.0",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-12-01"
+  },
+  {
+    "case_id": "CASE-9153",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.1",
+    "component": "billing",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying billing failure mode in v4.1",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-12-06"
+  },
+  {
+    "case_id": "CASE-9154",
+    "status": "resolved",
+    "severity": "S1",
+    "product_version": "v4.4",
+    "component": "api_gateway",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying api_gateway failure mode in v4.4",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-02-26"
+  },
+  {
+    "case_id": "CASE-9155",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v4.2",
+    "component": "gateway",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying gateway failure mode in v4.2",
+    "resolution_steps": [
+      "Review gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-06-28"
+  },
+  {
+    "case_id": "CASE-9156",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.0",
+    "component": "billing",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying billing failure mode in v4.0",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-06-04"
+  },
+  {
+    "case_id": "CASE-9157",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.4",
+    "component": "api_gateway",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying api_gateway failure mode in v4.4",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-07"
+  },
+  {
+    "case_id": "CASE-9158",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying api_gateway failure mode in v4.0",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-07-19"
+  },
+  {
+    "case_id": "CASE-9159",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v5.0",
+    "component": "storage",
+    "symptoms": "batch sync stalls at 90% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in storage serializer",
+    "root_cause": "Underlying storage failure mode in v5.0",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-08-11"
+  },
+  {
+    "case_id": "CASE-9160",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.3",
+    "component": "batch_worker",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying batch_worker failure mode in v4.3",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-11-20"
+  },
+  {
+    "case_id": "CASE-9161",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.3",
+    "component": "batch_worker",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying batch_worker failure mode in v4.3",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-06-06"
+  },
+  {
+    "case_id": "CASE-9162",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "api_gateway",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying api_gateway failure mode in v5.0",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-09-02"
+  },
+  {
+    "case_id": "CASE-9163",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.0",
+    "component": "export",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying export failure mode in v4.0",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-11-24"
+  },
+  {
+    "case_id": "CASE-9164",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.3",
+    "component": "billing",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying billing failure mode in v4.3",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-11-10"
+  },
+  {
+    "case_id": "CASE-9165",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.0",
+    "component": "api_gateway",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying api_gateway failure mode in v4.0",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-08-04"
+  },
+  {
+    "case_id": "CASE-9166",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.4",
+    "component": "billing",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying billing failure mode in v4.4",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-06-27"
+  },
+  {
+    "case_id": "CASE-9167",
+    "status": "resolved",
+    "severity": "S4",
+    "product_version": "v4.2",
+    "component": "api_gateway",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying api_gateway failure mode in v4.2",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-05-01"
+  },
+  {
+    "case_id": "CASE-9168",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v5.0",
+    "component": "api_gateway",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying api_gateway failure mode in v5.0",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-02-25"
+  },
+  {
+    "case_id": "CASE-9169",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.2",
+    "component": "gateway",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying gateway failure mode in v4.2",
+    "resolution_steps": [
+      "Review gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-01-26"
+  },
+  {
+    "case_id": "CASE-9170",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.3",
+    "component": "billing",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying billing failure mode in v4.3",
+    "resolution_steps": [
+      "Review billing diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "billing",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-04-04"
+  },
+  {
+    "case_id": "CASE-9171",
+    "status": "resolved",
+    "severity": "S1",
+    "product_version": "v5.0",
+    "component": "storage",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying storage failure mode in v5.0",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-10-09"
+  },
+  {
+    "case_id": "CASE-9172",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "batch_worker",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying batch_worker failure mode in v5.0",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-11-20"
+  },
+  {
+    "case_id": "CASE-9173",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.1",
+    "component": "gateway",
+    "symptoms": "OAuth token refresh failure after recent update",
+    "error_signature": "Session token revocation race condition",
+    "root_cause": "Underlying gateway failure mode in v4.1",
+    "resolution_steps": [
+      "Review gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-05-04"
+  },
+  {
+    "case_id": "CASE-9174",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v5.0",
+    "component": "batch_worker",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying batch_worker failure mode in v5.0",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-09-18"
+  },
+  {
+    "case_id": "CASE-9175",
+    "status": "resolved",
+    "severity": "S4",
+    "product_version": "v4.0",
+    "component": "gateway",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying gateway failure mode in v4.0",
+    "resolution_steps": [
+      "Review gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-04-09"
+  },
+  {
+    "case_id": "CASE-9176",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.4",
+    "component": "gateway",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying gateway failure mode in v4.4",
+    "resolution_steps": [
+      "Review gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-10-18"
+  },
+  {
+    "case_id": "CASE-9177",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "notification",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying notification failure mode in v5.0",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-04-18"
+  },
+  {
+    "case_id": "CASE-9178",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v5.0",
+    "component": "storage",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying storage failure mode in v5.0",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-09-28"
+  },
+  {
+    "case_id": "CASE-9179",
+    "status": "resolved",
+    "severity": "S4",
+    "product_version": "v4.4",
+    "component": "export",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying export failure mode in v4.4",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-10-24"
+  },
+  {
+    "case_id": "CASE-9180",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.1",
+    "component": "export",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying export failure mode in v4.1",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-10-22"
+  },
+  {
+    "case_id": "CASE-9181",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v4.1",
+    "component": "storage",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying storage failure mode in v4.1",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-10-31"
+  },
+  {
+    "case_id": "CASE-9182",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v4.3",
+    "component": "api_gateway",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying api_gateway failure mode in v4.3",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-11-01"
+  },
+  {
+    "case_id": "CASE-9183",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.3",
+    "component": "batch_worker",
+    "symptoms": "batch sync stalls at 95% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in batch_worker serializer",
+    "root_cause": "Underlying batch_worker failure mode in v4.3",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-05-22"
+  },
+  {
+    "case_id": "CASE-9184",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.0",
+    "component": "notification",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying notification failure mode in v4.0",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-03-02"
+  },
+  {
+    "case_id": "CASE-9185",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.3",
+    "component": "batch_worker",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying batch_worker failure mode in v4.3",
+    "resolution_steps": [
+      "Review batch_worker diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "batch_worker",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-11-18"
+  },
+  {
+    "case_id": "CASE-9186",
+    "status": "resolved",
+    "severity": "S4",
+    "product_version": "v4.2",
+    "component": "api_gateway",
+    "symptoms": "JWT signature validation failure on regional nodes",
+    "error_signature": "Clock skew between auth validator and identity provider",
+    "root_cause": "Underlying api_gateway failure mode in v4.2",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-01-18"
+  },
+  {
+    "case_id": "CASE-9187",
+    "status": "resolved",
+    "severity": "S1",
+    "product_version": "v4.3",
+    "component": "gateway",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying gateway failure mode in v4.3",
+    "resolution_steps": [
+      "Review gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-15"
+  },
+  {
+    "case_id": "CASE-9188",
+    "status": "resolved",
+    "severity": "S1",
+    "product_version": "v4.1",
+    "component": "notification",
+    "symptoms": "intermittent connection reset during high load",
+    "error_signature": "Async worker connection leak under sustained traffic",
+    "root_cause": "Underlying notification failure mode in v4.1",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-08-16"
+  },
+  {
+    "case_id": "CASE-9189",
+    "status": "open",
+    "severity": "S3",
+    "product_version": "v4.2",
+    "component": "notification",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying notification failure mode in v4.2",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.2",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.2",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-07-26"
+  },
+  {
+    "case_id": "CASE-9190",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.3",
+    "component": "auth",
+    "symptoms": "batch sync stalls at 85% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in auth serializer",
+    "root_cause": "Underlying auth failure mode in v4.3",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-08-10"
+  },
+  {
+    "case_id": "CASE-9191",
+    "status": "resolved",
+    "severity": "S1",
+    "product_version": "v5.0",
+    "component": "auth",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying auth failure mode in v5.0",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-29"
+  },
+  {
+    "case_id": "CASE-9192",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.4",
+    "component": "gateway",
+    "symptoms": "data corruption during large file export",
+    "error_signature": "File handle leak in export module under concurrent access",
+    "root_cause": "Underlying gateway failure mode in v4.4",
+    "resolution_steps": [
+      "Review gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-12-25"
+  },
+  {
+    "case_id": "CASE-9193",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v4.4",
+    "component": "auth",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying auth failure mode in v4.4",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.4",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.4",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-09-08"
+  },
+  {
+    "case_id": "CASE-9194",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v4.1",
+    "component": "auth",
+    "symptoms": "batch sync stalls at 85% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in auth serializer",
+    "root_cause": "Underlying auth failure mode in v4.1",
+    "resolution_steps": [
+      "Review auth diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.1",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "auth",
+      "v4.1",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2026-02-11"
+  },
+  {
+    "case_id": "CASE-9195",
+    "status": "resolved",
+    "severity": "S2",
+    "product_version": "v4.3",
+    "component": "api_gateway",
+    "symptoms": "payment webhook delivery timeout on retry",
+    "error_signature": "HTTP client connection pool exhaustion in webhook dispatcher",
+    "root_cause": "Underlying api_gateway failure mode in v4.3",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-12-11"
+  },
+  {
+    "case_id": "CASE-9196",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v5.0",
+    "component": "export",
+    "symptoms": "batch sync stalls at 85% with timeout warning",
+    "error_signature": "Thread-pool exhaustion in export serializer",
+    "root_cause": "Underlying export failure mode in v5.0",
+    "resolution_steps": [
+      "Review export diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "export",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2026-03-05"
+  },
+  {
+    "case_id": "CASE-9197",
+    "status": "resolved",
+    "severity": "S3",
+    "product_version": "v5.0",
+    "component": "api_gateway",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying api_gateway failure mode in v5.0",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v5.0",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v5.0",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "confirmed",
+    "created_date": "2025-09-24"
+  },
+  {
+    "case_id": "CASE-9198",
+    "status": "open",
+    "severity": "S1",
+    "product_version": "v4.3",
+    "component": "api_gateway",
+    "symptoms": "email queue backlog growing without processing",
+    "error_signature": "Worker thread deadlock in SMTP socket pool",
+    "root_cause": "Underlying api_gateway failure mode in v4.3",
+    "resolution_steps": [
+      "Review api_gateway diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "api_gateway",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-12-05"
+  },
+  {
+    "case_id": "CASE-9199",
+    "status": "open",
+    "severity": "S2",
+    "product_version": "v4.3",
+    "component": "storage",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying storage failure mode in v4.3",
+    "resolution_steps": [
+      "Review storage diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "storage",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-10-15"
+  },
+  {
+    "case_id": "CASE-9200",
+    "status": "open",
+    "severity": "S4",
+    "product_version": "v4.3",
+    "component": "notification",
+    "symptoms": "rate limiter blocking valid traffic after deployment",
+    "error_signature": "Redis cluster connection timeout in token bucket filter",
+    "root_cause": "Underlying notification failure mode in v4.3",
+    "resolution_steps": [
+      "Review notification diagnostic logs for error signatures",
+      "Apply configuration workaround for v4.3",
+      "Monitor metrics and verify resolution"
+    ],
+    "match_keywords": [
+      "notification",
+      "v4.3",
+      "timeout",
+      "sync",
+      "failure",
+      "error",
+      "batch"
+    ],
+    "verification_status": "active",
+    "created_date": "2025-09-22"
+  }
+]
