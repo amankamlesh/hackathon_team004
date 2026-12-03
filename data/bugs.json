@@ -28,7 +28,44 @@
     "affected_cases": [
       "CASE-8934"
     ],
-    "created_date": "2026-10-04"
+    "created_date": "2026-10-04",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
+  },
+  {
+    "bug_id": "BUG-3501",
+    "status": "fix_in_progress",
+    "product_version": "v4.3",
+    "component": "gateway",
+    "symptoms": "Gateway connection reset and intermittent sync failures under sustained traffic",
+    "error_signature": "async worker connection leak under sustained traffic",
+    "root_cause": "under investigation - suspected async worker connection leak",
+    "resolution_steps": [
+      "Collect gateway ingress connection logs",
+      "Capture netstat snapshots during the failure window",
+      "Patch the async worker connection lifecycle"
+    ],
+    "match_keywords": [
+      "gateway",
+      "v4.3",
+      "sync",
+      "connection reset",
+      "intermittent",
+      "worker"
+    ],
+    "verification_status": "in_progress",
+    "affected_cases": [
+      "CASE-9055"
+    ],
+    "created_date": "2026-11-30",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3401",
@@ -55,7 +92,12 @@
     "affected_cases": [
       "CASE-9179"
     ],
-    "created_date": "2026-07-31"
+    "created_date": "2026-07-31",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3402",
@@ -82,7 +124,12 @@
     "affected_cases": [
       "CASE-9128"
     ],
-    "created_date": "2026-06-19"
+    "created_date": "2026-06-19",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3403",
@@ -109,7 +156,12 @@
     "affected_cases": [
       "CASE-9102"
     ],
-    "created_date": "2026-01-31"
+    "created_date": "2026-01-31",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3404",
@@ -136,7 +188,12 @@
     "affected_cases": [
       "CASE-9183"
     ],
-    "created_date": "2026-03-27"
+    "created_date": "2026-03-27",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3405",
@@ -163,7 +220,12 @@
     "affected_cases": [
       "CASE-9189"
     ],
-    "created_date": "2026-07-05"
+    "created_date": "2026-07-05",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3406",
@@ -190,7 +252,12 @@
     "affected_cases": [
       "CASE-9155"
     ],
-    "created_date": "2026-04-04"
+    "created_date": "2026-04-04",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3407",
@@ -217,7 +284,12 @@
     "affected_cases": [
       "CASE-9116"
     ],
-    "created_date": "2026-06-29"
+    "created_date": "2026-06-29",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3408",
@@ -244,7 +316,12 @@
     "affected_cases": [
       "CASE-9136"
     ],
-    "created_date": "2026-08-26"
+    "created_date": "2026-08-26",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3409",
@@ -271,7 +348,12 @@
     "affected_cases": [
       "CASE-9139"
     ],
-    "created_date": "2026-08-08"
+    "created_date": "2026-08-08",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3410",
@@ -298,7 +380,12 @@
     "affected_cases": [
       "CASE-9171"
     ],
-    "created_date": "2026-07-15"
+    "created_date": "2026-07-15",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3411",
@@ -325,7 +412,12 @@
     "affected_cases": [
       "CASE-9137"
     ],
-    "created_date": "2026-10-11"
+    "created_date": "2026-10-11",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3412",
@@ -352,7 +444,12 @@
     "affected_cases": [
       "CASE-9162"
     ],
-    "created_date": "2026-08-30"
+    "created_date": "2026-08-30",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3413",
@@ -379,7 +476,12 @@
     "affected_cases": [
       "CASE-9120"
     ],
-    "created_date": "2026-10-26"
+    "created_date": "2026-10-26",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3414",
@@ -406,7 +508,12 @@
     "affected_cases": [
       "CASE-9177"
     ],
-    "created_date": "2026-02-20"
+    "created_date": "2026-02-20",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3415",
@@ -433,7 +540,12 @@
     "affected_cases": [
       "CASE-9155"
     ],
-    "created_date": "2026-04-20"
+    "created_date": "2026-04-20",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3416",
@@ -460,7 +572,12 @@
     "affected_cases": [
       "CASE-9181"
     ],
-    "created_date": "2026-01-24"
+    "created_date": "2026-01-24",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3417",
@@ -487,7 +604,12 @@
     "affected_cases": [
       "CASE-9110"
     ],
-    "created_date": "2026-08-02"
+    "created_date": "2026-08-02",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3418",
@@ -514,7 +636,12 @@
     "affected_cases": [
       "CASE-9105"
     ],
-    "created_date": "2025-12-15"
+    "created_date": "2025-12-15",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3419",
@@ -541,7 +668,12 @@
     "affected_cases": [
       "CASE-9181"
     ],
-    "created_date": "2026-10-27"
+    "created_date": "2026-10-27",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3420",
@@ -568,7 +700,12 @@
     "affected_cases": [
       "CASE-9119"
     ],
-    "created_date": "2026-01-05"
+    "created_date": "2026-01-05",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3421",
@@ -595,7 +732,12 @@
     "affected_cases": [
       "CASE-9116"
     ],
-    "created_date": "2026-02-01"
+    "created_date": "2026-02-01",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3422",
@@ -622,7 +764,12 @@
     "affected_cases": [
       "CASE-9164"
     ],
-    "created_date": "2026-07-16"
+    "created_date": "2026-07-16",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3423",
@@ -649,7 +796,12 @@
     "affected_cases": [
       "CASE-9133"
     ],
-    "created_date": "2026-04-25"
+    "created_date": "2026-04-25",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3424",
@@ -676,7 +828,12 @@
     "affected_cases": [
       "CASE-9106"
     ],
-    "created_date": "2025-11-06"
+    "created_date": "2025-11-06",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3425",
@@ -703,7 +860,12 @@
     "affected_cases": [
       "CASE-9156"
     ],
-    "created_date": "2026-07-13"
+    "created_date": "2026-07-13",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3426",
@@ -730,7 +892,12 @@
     "affected_cases": [
       "CASE-9186"
     ],
-    "created_date": "2026-05-07"
+    "created_date": "2026-05-07",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3427",
@@ -757,7 +924,12 @@
     "affected_cases": [
       "CASE-9185"
     ],
-    "created_date": "2025-12-12"
+    "created_date": "2025-12-12",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3428",
@@ -784,7 +956,12 @@
     "affected_cases": [
       "CASE-9142"
     ],
-    "created_date": "2026-10-18"
+    "created_date": "2026-10-18",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3429",
@@ -811,7 +988,12 @@
     "affected_cases": [
       "CASE-9153"
     ],
-    "created_date": "2025-12-31"
+    "created_date": "2025-12-31",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3430",
@@ -838,7 +1020,12 @@
     "affected_cases": [
       "CASE-9198"
     ],
-    "created_date": "2026-01-18"
+    "created_date": "2026-01-18",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3431",
@@ -865,7 +1052,12 @@
     "affected_cases": [
       "CASE-9116"
     ],
-    "created_date": "2026-07-08"
+    "created_date": "2026-07-08",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3432",
@@ -892,7 +1084,12 @@
     "affected_cases": [
       "CASE-9171"
     ],
-    "created_date": "2025-12-04"
+    "created_date": "2025-12-04",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3433",
@@ -919,7 +1116,12 @@
     "affected_cases": [
       "CASE-9116"
     ],
-    "created_date": "2026-08-09"
+    "created_date": "2026-08-09",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3434",
@@ -946,7 +1148,12 @@
     "affected_cases": [
       "CASE-9132"
     ],
-    "created_date": "2026-05-04"
+    "created_date": "2026-05-04",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3435",
@@ -973,7 +1180,12 @@
     "affected_cases": [
       "CASE-9109"
     ],
-    "created_date": "2026-08-27"
+    "created_date": "2026-08-27",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3436",
@@ -1000,7 +1212,12 @@
     "affected_cases": [
       "CASE-9176"
     ],
-    "created_date": "2026-12-01"
+    "created_date": "2026-12-01",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3437",
@@ -1027,7 +1244,12 @@
     "affected_cases": [
       "CASE-9198"
     ],
-    "created_date": "2026-06-09"
+    "created_date": "2026-06-09",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3438",
@@ -1054,7 +1276,12 @@
     "affected_cases": [
       "CASE-9150"
     ],
-    "created_date": "2025-12-10"
+    "created_date": "2025-12-10",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3439",
@@ -1081,7 +1308,12 @@
     "affected_cases": [
       "CASE-9150"
     ],
-    "created_date": "2025-11-16"
+    "created_date": "2025-11-16",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3440",
@@ -1108,7 +1340,12 @@
     "affected_cases": [
       "CASE-9157"
     ],
-    "created_date": "2026-03-20"
+    "created_date": "2026-03-20",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3441",
@@ -1135,7 +1372,12 @@
     "affected_cases": [
       "CASE-9184"
     ],
-    "created_date": "2025-11-28"
+    "created_date": "2025-11-28",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3442",
@@ -1162,7 +1404,12 @@
     "affected_cases": [
       "CASE-9143"
     ],
-    "created_date": "2026-06-12"
+    "created_date": "2026-06-12",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3443",
@@ -1189,7 +1436,12 @@
     "affected_cases": [
       "CASE-9181"
     ],
-    "created_date": "2026-01-20"
+    "created_date": "2026-01-20",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3444",
@@ -1216,7 +1468,12 @@
     "affected_cases": [
       "CASE-9122"
     ],
-    "created_date": "2026-10-13"
+    "created_date": "2026-10-13",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3445",
@@ -1243,7 +1500,12 @@
     "affected_cases": [
       "CASE-9148"
     ],
-    "created_date": "2026-11-04"
+    "created_date": "2026-11-04",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3446",
@@ -1270,7 +1532,12 @@
     "affected_cases": [
       "CASE-9123"
     ],
-    "created_date": "2026-02-16"
+    "created_date": "2026-02-16",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3447",
@@ -1297,7 +1564,12 @@
     "affected_cases": [
       "CASE-9160"
     ],
-    "created_date": "2026-03-23"
+    "created_date": "2026-03-23",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3448",
@@ -1324,7 +1596,12 @@
     "affected_cases": [
       "CASE-9121"
     ],
-    "created_date": "2026-04-08"
+    "created_date": "2026-04-08",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3449",
@@ -1351,7 +1628,12 @@
     "affected_cases": [
       "CASE-9159"
     ],
-    "created_date": "2026-01-09"
+    "created_date": "2026-01-09",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3450",
@@ -1378,7 +1660,12 @@
     "affected_cases": [
       "CASE-9174"
     ],
-    "created_date": "2026-10-09"
+    "created_date": "2026-10-09",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3451",
@@ -1405,7 +1692,12 @@
     "affected_cases": [
       "CASE-9102"
     ],
-    "created_date": "2026-11-21"
+    "created_date": "2026-11-21",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3452",
@@ -1432,7 +1724,12 @@
     "affected_cases": [
       "CASE-9146"
     ],
-    "created_date": "2025-10-31"
+    "created_date": "2025-10-31",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3453",
@@ -1459,7 +1756,12 @@
     "affected_cases": [
       "CASE-9181"
     ],
-    "created_date": "2025-12-20"
+    "created_date": "2025-12-20",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3454",
@@ -1486,7 +1788,12 @@
     "affected_cases": [
       "CASE-9112"
     ],
-    "created_date": "2026-02-09"
+    "created_date": "2026-02-09",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3455",
@@ -1513,7 +1820,12 @@
     "affected_cases": [
       "CASE-9147"
     ],
-    "created_date": "2026-08-22"
+    "created_date": "2026-08-22",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3456",
@@ -1540,7 +1852,12 @@
     "affected_cases": [
       "CASE-9160"
     ],
-    "created_date": "2026-07-04"
+    "created_date": "2026-07-04",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3457",
@@ -1567,7 +1884,12 @@
     "affected_cases": [
       "CASE-9151"
     ],
-    "created_date": "2026-02-20"
+    "created_date": "2026-02-20",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3458",
@@ -1594,7 +1916,12 @@
     "affected_cases": [
       "CASE-9175"
     ],
-    "created_date": "2026-04-14"
+    "created_date": "2026-04-14",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3459",
@@ -1621,7 +1948,12 @@
     "affected_cases": [
       "CASE-9104"
     ],
-    "created_date": "2025-12-22"
+    "created_date": "2025-12-22",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3460",
@@ -1648,7 +1980,12 @@
     "affected_cases": [
       "CASE-9184"
     ],
-    "created_date": "2026-01-11"
+    "created_date": "2026-01-11",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3461",
@@ -1675,7 +2012,12 @@
     "affected_cases": [
       "CASE-9115"
     ],
-    "created_date": "2026-11-13"
+    "created_date": "2026-11-13",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3462",
@@ -1702,7 +2044,12 @@
     "affected_cases": [
       "CASE-9186"
     ],
-    "created_date": "2026-05-18"
+    "created_date": "2026-05-18",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3463",
@@ -1729,7 +2076,12 @@
     "affected_cases": [
       "CASE-9179"
     ],
-    "created_date": "2026-01-01"
+    "created_date": "2026-01-01",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3464",
@@ -1756,7 +2108,12 @@
     "affected_cases": [
       "CASE-9131"
     ],
-    "created_date": "2026-08-13"
+    "created_date": "2026-08-13",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3465",
@@ -1783,7 +2140,12 @@
     "affected_cases": [
       "CASE-9125"
     ],
-    "created_date": "2026-11-01"
+    "created_date": "2026-11-01",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3466",
@@ -1810,7 +2172,12 @@
     "affected_cases": [
       "CASE-9143"
     ],
-    "created_date": "2026-01-08"
+    "created_date": "2026-01-08",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3467",
@@ -1837,7 +2204,12 @@
     "affected_cases": [
       "CASE-9128"
     ],
-    "created_date": "2026-10-28"
+    "created_date": "2026-10-28",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3468",
@@ -1864,7 +2236,12 @@
     "affected_cases": [
       "CASE-9170"
     ],
-    "created_date": "2026-07-14"
+    "created_date": "2026-07-14",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3469",
@@ -1891,7 +2268,12 @@
     "affected_cases": [
       "CASE-9131"
     ],
-    "created_date": "2026-09-26"
+    "created_date": "2026-09-26",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3470",
@@ -1918,7 +2300,12 @@
     "affected_cases": [
       "CASE-9168"
     ],
-    "created_date": "2026-11-06"
+    "created_date": "2026-11-06",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3471",
@@ -1945,7 +2332,12 @@
     "affected_cases": [
       "CASE-9176"
     ],
-    "created_date": "2026-04-17"
+    "created_date": "2026-04-17",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3472",
@@ -1972,7 +2364,12 @@
     "affected_cases": [
       "CASE-9139"
     ],
-    "created_date": "2026-01-22"
+    "created_date": "2026-01-22",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3473",
@@ -1999,7 +2396,12 @@
     "affected_cases": [
       "CASE-9188"
     ],
-    "created_date": "2026-04-01"
+    "created_date": "2026-04-01",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3474",
@@ -2026,7 +2428,12 @@
     "affected_cases": [
       "CASE-9119"
     ],
-    "created_date": "2026-10-22"
+    "created_date": "2026-10-22",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3475",
@@ -2053,7 +2460,12 @@
     "affected_cases": [
       "CASE-9159"
     ],
-    "created_date": "2026-05-21"
+    "created_date": "2026-05-21",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3476",
@@ -2080,7 +2492,12 @@
     "affected_cases": [
       "CASE-9153"
     ],
-    "created_date": "2026-04-26"
+    "created_date": "2026-04-26",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3477",
@@ -2107,7 +2524,12 @@
     "affected_cases": [
       "CASE-9155"
     ],
-    "created_date": "2025-11-24"
+    "created_date": "2025-11-24",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3478",
@@ -2134,7 +2556,12 @@
     "affected_cases": [
       "CASE-9112"
     ],
-    "created_date": "2026-09-15"
+    "created_date": "2026-09-15",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3479",
@@ -2161,7 +2588,12 @@
     "affected_cases": [
       "CASE-9172"
     ],
-    "created_date": "2025-11-16"
+    "created_date": "2025-11-16",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3480",
@@ -2188,7 +2620,12 @@
     "affected_cases": [
       "CASE-9146"
     ],
-    "created_date": "2025-12-24"
+    "created_date": "2025-12-24",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3481",
@@ -2215,7 +2652,12 @@
     "affected_cases": [
       "CASE-9114"
     ],
-    "created_date": "2026-01-29"
+    "created_date": "2026-01-29",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3482",
@@ -2242,7 +2684,12 @@
     "affected_cases": [
       "CASE-9148"
     ],
-    "created_date": "2026-10-08"
+    "created_date": "2026-10-08",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3483",
@@ -2269,7 +2716,12 @@
     "affected_cases": [
       "CASE-9185"
     ],
-    "created_date": "2026-04-27"
+    "created_date": "2026-04-27",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3484",
@@ -2296,7 +2748,12 @@
     "affected_cases": [
       "CASE-9145"
     ],
-    "created_date": "2025-12-08"
+    "created_date": "2025-12-08",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3485",
@@ -2323,7 +2780,12 @@
     "affected_cases": [
       "CASE-9112"
     ],
-    "created_date": "2026-10-28"
+    "created_date": "2026-10-28",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3486",
@@ -2350,7 +2812,12 @@
     "affected_cases": [
       "CASE-9140"
     ],
-    "created_date": "2026-06-11"
+    "created_date": "2026-06-11",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3487",
@@ -2377,7 +2844,12 @@
     "affected_cases": [
       "CASE-9197"
     ],
-    "created_date": "2026-11-06"
+    "created_date": "2026-11-06",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3488",
@@ -2404,7 +2876,12 @@
     "affected_cases": [
       "CASE-9178"
     ],
-    "created_date": "2026-04-20"
+    "created_date": "2026-04-20",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3489",
@@ -2431,7 +2908,12 @@
     "affected_cases": [
       "CASE-9145"
     ],
-    "created_date": "2025-11-11"
+    "created_date": "2025-11-11",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3490",
@@ -2458,7 +2940,12 @@
     "affected_cases": [
       "CASE-9129"
     ],
-    "created_date": "2026-03-08"
+    "created_date": "2026-03-08",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3491",
@@ -2485,7 +2972,12 @@
     "affected_cases": [
       "CASE-9199"
     ],
-    "created_date": "2026-08-20"
+    "created_date": "2026-08-20",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3492",
@@ -2512,7 +3004,12 @@
     "affected_cases": [
       "CASE-9196"
     ],
-    "created_date": "2026-10-02"
+    "created_date": "2026-10-02",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3493",
@@ -2539,7 +3036,12 @@
     "affected_cases": [
       "CASE-9172"
     ],
-    "created_date": "2026-03-05"
+    "created_date": "2026-03-05",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3494",
@@ -2566,7 +3068,12 @@
     "affected_cases": [
       "CASE-9110"
     ],
-    "created_date": "2026-04-23"
+    "created_date": "2026-04-23",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3495",
@@ -2593,7 +3100,12 @@
     "affected_cases": [
       "CASE-9115"
     ],
-    "created_date": "2025-12-04"
+    "created_date": "2025-12-04",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3496",
@@ -2620,7 +3132,12 @@
     "affected_cases": [
       "CASE-9112"
     ],
-    "created_date": "2026-01-20"
+    "created_date": "2026-01-20",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3497",
@@ -2647,7 +3164,12 @@
     "affected_cases": [
       "CASE-9111"
     ],
-    "created_date": "2026-02-04"
+    "created_date": "2026-02-04",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3498",
@@ -2674,7 +3196,12 @@
     "affected_cases": [
       "CASE-9166"
     ],
-    "created_date": "2026-06-15"
+    "created_date": "2026-06-15",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3499",
@@ -2701,7 +3228,12 @@
     "affected_cases": [
       "CASE-9194"
     ],
-    "created_date": "2025-10-31"
+    "created_date": "2025-10-31",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "bug_id": "BUG-3500",
@@ -2728,6 +3260,11 @@
     "affected_cases": [
       "CASE-9178"
     ],
-    "created_date": "2026-07-24"
+    "created_date": "2026-07-24",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   }
 ]

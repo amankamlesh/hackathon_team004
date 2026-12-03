@@ -9,3 +9,7 @@ venv/
 .streamlit/secrets.toml
 *.log
 data/feedback_log.jsonl
+data/*.db
+data/*.db-*
+frontend/node_modules/
+frontend/dist/

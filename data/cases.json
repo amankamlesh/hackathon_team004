@@ -24,7 +24,12 @@
       "serializer"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-10-19"
+    "created_date": "2026-10-19",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9055",
@@ -49,7 +54,15 @@
       "worker"
     ],
     "verification_status": "active",
-    "created_date": "2026-11-30"
+    "owner": "Gateway Incident Lead",
+    "assigned_team": "Gateway Reliability",
+    "linked_bugs": [
+      "BUG-3501"
+    ],
+    "created_date": "2026-11-30",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9101",
@@ -75,7 +88,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-11-20"
+    "created_date": "2025-11-20",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9102",
@@ -101,7 +119,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-11-17"
+    "created_date": "2026-11-17",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9103",
@@ -127,7 +150,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-08-23"
+    "created_date": "2026-08-23",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9104",
@@ -153,7 +181,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-11-09"
+    "created_date": "2025-11-09",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9105",
@@ -179,7 +212,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-08-14"
+    "created_date": "2026-08-14",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9106",
@@ -205,7 +243,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-09-25"
+    "created_date": "2025-09-25",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9107",
@@ -231,7 +274,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-09-30"
+    "created_date": "2026-09-30",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9108",
@@ -257,7 +305,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-08-26"
+    "created_date": "2026-08-26",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9109",
@@ -283,7 +336,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-15"
+    "created_date": "2025-09-15",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9110",
@@ -309,7 +367,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-05-27"
+    "created_date": "2026-05-27",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9111",
@@ -335,7 +398,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-11-24"
+    "created_date": "2025-11-24",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9112",
@@ -361,7 +429,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-08-12"
+    "created_date": "2026-08-12",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9113",
@@ -387,7 +460,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-07-18"
+    "created_date": "2026-07-18",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9114",
@@ -413,7 +491,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-06"
+    "created_date": "2025-09-06",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9115",
@@ -439,7 +522,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-03-02"
+    "created_date": "2026-03-02",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9116",
@@ -465,7 +553,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-08-12"
+    "created_date": "2026-08-12",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9117",
@@ -491,7 +584,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-09-15"
+    "created_date": "2026-09-15",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9118",
@@ -517,7 +615,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-05-21"
+    "created_date": "2026-05-21",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9119",
@@ -543,7 +646,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-12-18"
+    "created_date": "2025-12-18",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9120",
@@ -569,7 +677,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-09-13"
+    "created_date": "2026-09-13",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9121",
@@ -595,7 +708,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-08-22"
+    "created_date": "2025-08-22",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9122",
@@ -621,7 +739,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-05-25"
+    "created_date": "2026-05-25",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9123",
@@ -647,7 +770,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-11-23"
+    "created_date": "2026-11-23",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9124",
@@ -673,7 +801,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-09"
+    "created_date": "2025-09-09",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9125",
@@ -699,7 +832,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-12-30"
+    "created_date": "2025-12-30",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9126",
@@ -725,7 +863,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-08-14"
+    "created_date": "2025-08-14",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9127",
@@ -751,7 +894,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-08-29"
+    "created_date": "2025-08-29",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9128",
@@ -777,7 +925,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-11-22"
+    "created_date": "2026-11-22",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9129",
@@ -803,7 +956,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-08-07"
+    "created_date": "2026-08-07",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9130",
@@ -829,7 +987,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-12-25"
+    "created_date": "2025-12-25",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9131",
@@ -855,7 +1018,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-10-27"
+    "created_date": "2025-10-27",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9132",
@@ -881,7 +1049,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-06-04"
+    "created_date": "2026-06-04",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9133",
@@ -907,7 +1080,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-05-10"
+    "created_date": "2026-05-10",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9134",
@@ -933,7 +1111,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-04-17"
+    "created_date": "2026-04-17",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9135",
@@ -959,7 +1142,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-11"
+    "created_date": "2025-09-11",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9136",
@@ -985,7 +1173,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-08-15"
+    "created_date": "2025-08-15",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9137",
@@ -1011,7 +1204,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-09-16"
+    "created_date": "2025-09-16",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9138",
@@ -1037,7 +1235,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-07-20"
+    "created_date": "2026-07-20",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9139",
@@ -1063,7 +1266,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-08-27"
+    "created_date": "2026-08-27",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9140",
@@ -1089,7 +1297,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-11-03"
+    "created_date": "2026-11-03",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9141",
@@ -1115,7 +1328,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-07-29"
+    "created_date": "2025-07-29",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9142",
@@ -1141,7 +1359,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-05-10"
+    "created_date": "2026-05-10",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9143",
@@ -1167,7 +1390,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-10-22"
+    "created_date": "2026-10-22",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9144",
@@ -1193,7 +1421,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-08-02"
+    "created_date": "2026-08-02",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9145",
@@ -1219,7 +1452,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-08-14"
+    "created_date": "2025-08-14",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9146",
@@ -1245,7 +1483,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-03-02"
+    "created_date": "2026-03-02",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9147",
@@ -1271,7 +1514,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-08"
+    "created_date": "2025-09-08",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9148",
@@ -1297,7 +1545,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-12-07"
+    "created_date": "2025-12-07",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9149",
@@ -1323,7 +1576,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-08-09"
+    "created_date": "2025-08-09",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9150",
@@ -1349,7 +1607,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-07-11"
+    "created_date": "2026-07-11",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9151",
@@ -1375,7 +1638,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-03-27"
+    "created_date": "2026-03-27",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9152",
@@ -1401,7 +1669,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-12-01"
+    "created_date": "2026-12-01",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9153",
@@ -1427,7 +1700,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-12-06"
+    "created_date": "2025-12-06",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9154",
@@ -1453,7 +1731,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-02-26"
+    "created_date": "2026-02-26",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9155",
@@ -1479,7 +1762,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-06-28"
+    "created_date": "2026-06-28",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9156",
@@ -1505,7 +1793,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-06-04"
+    "created_date": "2026-06-04",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9157",
@@ -1531,7 +1824,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-07"
+    "created_date": "2025-09-07",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9158",
@@ -1557,7 +1855,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-07-19"
+    "created_date": "2026-07-19",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9159",
@@ -1583,7 +1886,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-08-11"
+    "created_date": "2026-08-11",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9160",
@@ -1609,7 +1917,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-11-20"
+    "created_date": "2026-11-20",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9161",
@@ -1635,7 +1948,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-06-06"
+    "created_date": "2026-06-06",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9162",
@@ -1661,7 +1979,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-09-02"
+    "created_date": "2026-09-02",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9163",
@@ -1687,7 +2010,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-11-24"
+    "created_date": "2025-11-24",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9164",
@@ -1713,7 +2041,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-11-10"
+    "created_date": "2026-11-10",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9165",
@@ -1739,7 +2072,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-08-04"
+    "created_date": "2025-08-04",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9166",
@@ -1765,7 +2103,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-06-27"
+    "created_date": "2026-06-27",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9167",
@@ -1791,7 +2134,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-05-01"
+    "created_date": "2026-05-01",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9168",
@@ -1817,7 +2165,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-02-25"
+    "created_date": "2026-02-25",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9169",
@@ -1843,7 +2196,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-01-26"
+    "created_date": "2026-01-26",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9170",
@@ -1869,7 +2227,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-04-04"
+    "created_date": "2026-04-04",
+    "assigned_team": "Billing Platform",
+    "owner": "Billing Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: billing \u2192 Billing Platform (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9171",
@@ -1895,7 +2258,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-10-09"
+    "created_date": "2025-10-09",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9172",
@@ -1921,7 +2289,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-11-20"
+    "created_date": "2026-11-20",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9173",
@@ -1947,7 +2320,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-05-04"
+    "created_date": "2026-05-04",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9174",
@@ -1973,7 +2351,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-09-18"
+    "created_date": "2026-09-18",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9175",
@@ -1999,7 +2382,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-04-09"
+    "created_date": "2026-04-09",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9176",
@@ -2025,7 +2413,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-10-18"
+    "created_date": "2025-10-18",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9177",
@@ -2051,7 +2444,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-04-18"
+    "created_date": "2026-04-18",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9178",
@@ -2077,7 +2475,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-09-28"
+    "created_date": "2025-09-28",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9179",
@@ -2103,7 +2506,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-10-24"
+    "created_date": "2026-10-24",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9180",
@@ -2129,7 +2537,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-10-22"
+    "created_date": "2026-10-22",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9181",
@@ -2155,7 +2568,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-10-31"
+    "created_date": "2026-10-31",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9182",
@@ -2181,7 +2599,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-11-01"
+    "created_date": "2026-11-01",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9183",
@@ -2207,7 +2630,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-05-22"
+    "created_date": "2026-05-22",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9184",
@@ -2233,7 +2661,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-03-02"
+    "created_date": "2026-03-02",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9185",
@@ -2259,7 +2692,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-11-18"
+    "created_date": "2026-11-18",
+    "assigned_team": "Batch Processing Team",
+    "owner": "Batch Processing Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: batch_worker \u2192 Batch Processing Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9186",
@@ -2285,7 +2723,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-01-18"
+    "created_date": "2026-01-18",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9187",
@@ -2311,7 +2754,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-15"
+    "created_date": "2025-09-15",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9188",
@@ -2337,7 +2785,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-08-16"
+    "created_date": "2026-08-16",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9189",
@@ -2363,7 +2816,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-07-26"
+    "created_date": "2026-07-26",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9190",
@@ -2389,7 +2847,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-08-10"
+    "created_date": "2026-08-10",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9191",
@@ -2415,7 +2878,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-29"
+    "created_date": "2025-09-29",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9192",
@@ -2441,7 +2909,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-12-25"
+    "created_date": "2025-12-25",
+    "assigned_team": "Gateway Reliability",
+    "owner": "Gateway Incident Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: gateway \u2192 Gateway Reliability (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9193",
@@ -2467,7 +2940,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-09-08"
+    "created_date": "2026-09-08",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9194",
@@ -2493,7 +2971,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2026-02-11"
+    "created_date": "2026-02-11",
+    "assigned_team": "Auth Platform Team",
+    "owner": "Auth Platform Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: auth \u2192 Auth Platform Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9195",
@@ -2519,7 +3002,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-12-11"
+    "created_date": "2025-12-11",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9196",
@@ -2545,7 +3033,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2026-03-05"
+    "created_date": "2026-03-05",
+    "assigned_team": "Export Services",
+    "owner": "Export Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: export \u2192 Export Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9197",
@@ -2571,7 +3064,12 @@
       "batch"
     ],
     "verification_status": "confirmed",
-    "created_date": "2025-09-24"
+    "created_date": "2025-09-24",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9198",
@@ -2597,7 +3095,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-12-05"
+    "created_date": "2025-12-05",
+    "assigned_team": "API Gateway Team",
+    "owner": "API Gateway Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: api_gateway \u2192 API Gateway Team (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9199",
@@ -2623,7 +3126,12 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-10-15"
+    "created_date": "2025-10-15",
+    "assigned_team": "Storage Engineering",
+    "owner": "Storage Engineering Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: storage \u2192 Storage Engineering (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   },
   {
     "case_id": "CASE-9200",
@@ -2649,6 +3157,11 @@
       "batch"
     ],
     "verification_status": "active",
-    "created_date": "2025-09-22"
+    "created_date": "2025-09-22",
+    "assigned_team": "Notification Services",
+    "owner": "Notification Services Lead",
+    "enrichment_confidence": 0.9,
+    "enrichment_reasoning": "Mapped via predefined domain ownership: notification \u2192 Notification Services (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached) (cached)",
+    "enrichment_source": "fallback"
   }
 ]

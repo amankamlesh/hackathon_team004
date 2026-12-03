@@ -1,0 +1,9 @@
+[
+  {"query":"CASE-8934", "relevant":["CASE-8934"], "top":"CASE-8934"},
+  {"query":"BUG-3312", "relevant":["BUG-3312","CASE-8934"], "top":"BUG-3312"},
+  {"query":"PB-515", "relevant":["PB-515"], "top":"PB-515"},
+  {"query":"Since upgrading our gateway nodes to v4.2 last night, nightly batch syncs stall at 80% with a timeout warning, even though CPU and memory look normal.", "relevant":["CASE-8934","BUG-3312","PB-109"]},
+  {"query":"Intermittent sync failures with connection reset on our gateway nodes.", "relevant":["CASE-9055"]},
+  {"query":"Completely novel storage anomaly on v5.0 with strange memory leaks.", "relevant":["PB-515"], "novel":true},
+  {"query":"CASE-NOT-FOUND", "relevant":[], "empty":true}
+]

@@ -7,6 +7,9 @@
 import re
 from datetime import datetime
 from typing import Dict, List, Any, Optional
+from evidence import resolution_evidence, environment_differences
+from local_search import concepts, record_text
+from grounding import claims_for
 
 
 class SynthesisEngine:
@@ -34,7 +37,9 @@ class SynthesisEngine:
                 if card["confidence"] > 0:
                     cards.append(card)
 
-        cards.sort(key=lambda c: c["confidence"], reverse=True)
+        cards.sort(key=lambda c: (c["exact_id_match"], c["linked_id_match"], c['exact_error_match'], c['detail_match'], c["confidence"], c["score_breakdown"].get("keywords", 0), c['hybrid_score'], c["rank_score"]), reverse=True)
+        seen = set()
+        cards = [c for c in cards if not (c["record_id"] in seen or seen.add(c["record_id"]))]
         return cards[:max_cards]
 
     # ------------------------------------------------------------------ #
@@ -50,17 +55,38 @@ class SynthesisEngine:
         rank_score = item.get("_rank_score", 0.0)
         confidence = self._confidence(rank_score, verification, signals, item)
 
+        resolution_verified = resolution_evidence(item, category == 'ranked_playbooks')
+        diagnostic = category == 'ranked_playbooks' and (not resolution_verified or item.get('purpose') == 'diagnostic' or 'diagnostic' in item.get('title', '').lower())
+        if diagnostic or category == "ranked_open_cases":
+            confidence = min(confidence, 55)
+        if environment_differences(signals.get('environment'), item.get('environment', {})):
+            confidence = min(confidence, 45)
+        contradicted = [symptom for symptom in signals.get('absent_symptoms', []) if symptom in str(item.get('symptoms', '')).lower()]
+        if contradicted:
+            confidence = min(confidence, 30)
+
         # ---------- why matched (grounded) ----------
         why = self._why_matched(item, signals, category)
 
         # ---------- key differences / guardrails ----------
         diffs = self._key_differences(item, signals, category)
 
+        if diagnostic:
+            diffs.append("Diagnostic guidance only — not a verified resolution for this ticket")
+        if contradicted:
+            diffs.append('SYMPTOM CONTRADICTION: ticket explicitly denies ' + ', '.join(contradicted))
+
         # ---------- next steps (grounded extraction) ----------
         steps = self._next_steps(item, category)
 
         # ---------- novelty detection (no real match) ----------
         is_novel = self._is_novel_match(rank_score, signals, item)
+
+        # ---------- claims for grounding ----------
+        claims = claims_for(item, record_id)
+
+        # ---------- structured metadata for display ----------
+        extended_metadata = self._extract_extended_metadata(item, category)
 
         return {
             "title": f"{label} — {record_id}",
@@ -78,7 +104,17 @@ class SynthesisEngine:
             "product_version": record_version,
             "component": item.get("component"),
             "created_date": item.get("created_date"),
-            "novelty_warning": is_novel,
+            "novelty_warning": is_novel or confidence < 60 or diagnostic,
+            "diagnostic_only": diagnostic,
+            "resolution_verified": resolution_verified and not diagnostic,
+            "verification_label": 'Verified source resolution' if resolution_verified and not diagnostic else 'Diagnostic / resolution not verified',
+            "exact_error_match": bool(item.get('_error_match')),
+            "exact_id_match": bool(item.get('_exact_id_match')),
+            "linked_id_match": bool(item.get('_linked_id_match')),
+            "detail_match": bool(item.get('_detail_match')),
+            "hybrid_score": item.get('_hybrid_score', 0),
+            "claims": claims,
+            "extended_metadata": extended_metadata,
         }
 
     # ------------------------------------------------------------------ #
@@ -102,7 +138,7 @@ class SynthesisEngine:
             else "v" + s.strip().lower()
         version_mismatch = bool(ticket_v and item_v and
                                 norm(ticket_v) != norm(item_v) and
-                                not norm(item_v).startswith(norm(ticket_v)))
+                                norm(item_v).split(".")[:2] != norm(ticket_v).split(".")[:2])
 
         if version_mismatch:
             base = min(base, 50)  # cap confidence on version-mismatched precedents (keep < 60 even with +5 verified bonus)
@@ -112,6 +148,8 @@ class SynthesisEngine:
             base = min(100, base + 5)
         elif verification in ("draft",):
             base = min(base, 40)
+        else:
+            base = min(base, 55)
 
         # Novel-issue guardrail: very weak keyword overlap → low confidence.
         # A single generic token hit (e.g. just "storage") is not evidence of a
@@ -119,13 +157,22 @@ class SynthesisEngine:
         # before a card may claim moderate/high confidence.
         kbreakdown = item.get("_score_breakdown", {}).get("keywords", 0)
         if kbreakdown < 5:
-            base = min(base, 35)
+            base = min(base, 35 if kbreakdown > 0 else 15)
 
         return max(0, min(100, base))
 
     def _why_matched(self, item: Dict, signals: Dict, category: str) -> str:
         """Grounded explanation built ONLY from fields present in the record."""
         reasons: List[str] = []
+        if item.get('_error_match'):
+            reasons.append('exact error signature overlap: ' + ', '.join(item['_error_match']))
+        shared_concepts = concepts(signals.get('search_text', '')) & concepts(record_text(item))
+        if shared_concepts:
+            reasons.append('curated vocabulary bridge: ' + ', '.join(sorted(shared_concepts)) + ' (retrieval hint, not root-cause proof)')
+        if item.get('_exact_id_match'):
+            reasons.append('exact record ID lookup; confidence measures ticket relevance, not ID accuracy')
+        elif item.get('_linked_id_match'):
+            reasons.append('explicitly linked from the requested record')
 
         ticket_v = signals.get("product_version")
         ticket_c = signals.get("component")
@@ -138,7 +185,7 @@ class SynthesisEngine:
         if ticket_v and item_v:
             if item_v.lower() == ticket_v.lower():
                 reasons.append(f"exact version match on {item_v}")
-            elif item_v.lower().startswith(ticket_v.lower()) or ticket_v.lower().startswith(item_v.lower()):
+            elif item_v.lower().split(".")[:2] == ticket_v.lower().split(".")[:2]:
                 reasons.append(f"same version family ({item_v} vs {ticket_v})")
             else:
                 reasons.append(f"version differs (precedent: {item_v}, ticket: {ticket_v}) — verify applicability")
@@ -161,16 +208,45 @@ class SynthesisEngine:
         if root_cause and category in ("ranked_bugs", "ranked_cases"):
             reasons.append(f"documented root cause: \"{str(root_cause)[:90]}\"")
 
+        # Root cause category evidence
+        rc_category = item.get("root_cause_category")
+        if rc_category:
+            reasons.append(f"root cause category: {rc_category}")
+
         # Title/summary evidence for playbooks
         if category == "ranked_playbooks":
             title = item.get("title")
             if title:
                 reasons.append(f"playbook targets: \"{str(title)[:90]}\"")
+            purpose = item.get("purpose")
+            if purpose:
+                reasons.append(f"playbook purpose: {purpose}")
 
         # Keyword overlap evidence — list which ticket signals hit this record
         matched = self._matched_keywords(item, ticket_kws)
         if matched:
             reasons.append(f"signal overlap on: {', '.join(matched[:5])}")
+
+        # Owner/customer evidence
+        if item.get("owner") and signals.get("owner"):
+            if item.get("owner", "").lower() == signals.get("owner", "").lower():
+                reasons.append(f"same owner: {item.get('owner')}")
+        if item.get("customer") and signals.get("customer"):
+            if item.get("customer", "").lower() == signals.get("customer", "").lower():
+                reasons.append(f"same customer: {item.get('customer')}")
+
+        # Severity evidence
+        if item.get("severity") and signals.get("severity"):
+            if item.get("severity", "").upper() == signals.get("severity", "").upper():
+                reasons.append(f"matching severity: {item.get('severity')}")
+
+        # Environment evidence
+        if item.get("environment") and signals.get("environment"):
+            if item.get("environment", "").lower() == signals.get("environment", "").lower():
+                reasons.append(f"same environment: {item.get('environment')}")
+        if item.get("deployment_type") and signals.get("deployment_type"):
+            if item.get("deployment_type", "").lower() == signals.get("deployment_type", "").lower():
+                reasons.append(f"same deployment: {item.get('deployment_type')}")
 
         # Category-specific grounded facts
         if category == "ranked_open_cases":
@@ -182,6 +258,12 @@ class SynthesisEngine:
             affected = item.get("affected_cases") or []
             if affected:
                 reasons.append(f"linked to {len(affected)} case(s): {', '.join(map(str, affected[:3]))}")
+            fix_version = item.get("fix_version")
+            if fix_version:
+                reasons.append(f"fixed in version: {fix_version}")
+            workaround = item.get("workaround")
+            if workaround:
+                reasons.append(f"has documented workaround")
 
         return "; ".join(reasons) if reasons else "weak lexical overlap only — low confidence"
 
@@ -195,7 +277,9 @@ class SynthesisEngine:
             searchable.update(str(kw).lower().split())
         for field in ("symptoms", "error_signature", "error_signatures",
                       "root_cause", "summary", "title", "component",
-                      "product_version"):
+                      "product_version", "owner", "customer", "environment",
+                      "deployment_type", "impact", "root_cause_category",
+                      "team", "tags", "purpose", "category"):
             val = item.get(field, "")
             if not val:
                 continue
@@ -206,6 +290,7 @@ class SynthesisEngine:
     def _key_differences(self, item: Dict, signals: Dict, category: str) -> List[str]:
         """Guardrail notes: version drift, unverified fixes, environment deltas."""
         diffs: List[str] = []
+        diffs.extend(environment_differences(signals.get('environment'), item.get('environment', {})))
 
         ticket_v = signals.get("product_version")
         item_v = item.get("product_version")
@@ -213,8 +298,7 @@ class SynthesisEngine:
         item_c = item.get("component")
 
         if ticket_v and item_v and ticket_v.lower() != item_v.lower():
-            if not (item_v.lower().startswith(ticket_v.lower()) or
-                    ticket_v.lower().startswith(item_v.lower())):
+            if not (item_v.lower().split(".")[:2] == ticket_v.lower().split(".")[:2]):
                 diffs.append(
                     f"VERSION MISMATCH: ticket is {ticket_v}, precedent is {item_v} — "
                     f"workaround may be obsolete or harmful on your version"
@@ -224,6 +308,26 @@ class SynthesisEngine:
             if not (ticket_c.lower() in item_c.lower() or item_c.lower() in ticket_c.lower()):
                 diffs.append(f"component differs: ticket={ticket_c}, precedent={item_c}")
 
+        # Owner difference
+        if item.get("owner") and signals.get("owner"):
+            if item.get("owner", "").lower() != signals.get("owner", "").lower():
+                diffs.append(f"owner differs: ticket={signals.get('owner')}, precedent={item.get('owner')}")
+
+        # Customer difference
+        if item.get("customer") and signals.get("customer"):
+            if item.get("customer", "").lower() != signals.get("customer", "").lower():
+                diffs.append(f"customer differs: ticket={signals.get('customer')}, precedent={item.get('customer')}")
+
+        # Environment difference
+        if item.get("environment") and signals.get("environment"):
+            if item.get("environment", "").lower() != signals.get("environment", "").lower():
+                diffs.append(f"environment differs: ticket={signals.get('environment')}, precedent={item.get('environment')}")
+
+        # Deployment type difference
+        if item.get("deployment_type") and signals.get("deployment_type"):
+            if item.get("deployment_type", "").lower() != signals.get("deployment_type", "").lower():
+                diffs.append(f"deployment differs: ticket={signals.get('deployment_type')}, precedent={item.get('deployment_type')}")
+
         verification = (item.get("verification_status") or item.get("status") or "").lower()
         if verification in ("draft",):
             diffs.append("UNVERIFIED: playbook is still in draft — validate before relying on it")
@@ -232,11 +336,21 @@ class SynthesisEngine:
         elif category == "ranked_cases" and verification not in ("confirmed", "approved", "verified"):
             diffs.append(f"resolution not confirmed (status: {verification}) — treat as unverified workaround")
 
+        # Severity difference
+        if item.get("severity") and signals.get("severity"):
+            if item.get("severity", "").upper() != signals.get("severity", "").upper():
+                diffs.append(f"severity differs: ticket={signals.get('severity')}, precedent={item.get('severity')}")
+
         # Symptom delta (helps TSR spot what's different)
         item_symptoms = item.get("symptoms")
         if item_symptoms and signals.get("symptoms"):
             first = item_symptoms if isinstance(item_symptoms, str) else (item_symptoms[0] if item_symptoms else "")
             diffs.append(f"precedent describes: {str(first)[:90]}")
+
+        # Root cause category difference
+        if item.get("root_cause_category") and signals.get("root_cause_category"):
+            if item.get("root_cause_category", "").lower() != signals.get("root_cause_category", "").lower():
+                diffs.append(f"root cause category differs: ticket={signals.get('root_cause_category')}, precedent={item.get('root_cause_category')}")
 
         return diffs
 
@@ -252,7 +366,7 @@ class SynthesisEngine:
             steps = []
 
         cleaned = [str(s).strip() for s in steps if str(s).strip()]
-        return cleaned[:6]
+        return cleaned
 
     def _is_novel_match(self, rank_score: float, signals: Dict, item: Dict) -> bool:
         """True when the match is weak enough that it should NOT be presented as a fix."""
@@ -295,3 +409,29 @@ class SynthesisEngine:
         if days < 365:
             return f"{days // 30}mo ago"
         return f"{days // 365}y ago"
+
+    def _extract_extended_metadata(self, item: Dict, category: str) -> Dict[str, Any]:
+        """Extract extended metadata fields for display in the UI."""
+        metadata = {}
+
+        # Common extended fields
+        for field in ("owner", "team", "customer", "environment", "deployment_type",
+                      "impact", "root_cause_category", "tags", "severity", "status",
+                      "verification_status", "fix_version", "workaround", "regression_window"):
+            if item.get(field):
+                metadata[field] = item[field]
+
+        # Playbook-specific fields
+        if category == "ranked_playbooks":
+            for field in ("purpose", "category", "prerequisites", "diagnostic_steps",
+                          "verification_steps", "risk_level", "estimated_duration",
+                          "escalation_path", "linked_bugs", "linked_playbooks"):
+                if item.get(field):
+                    metadata[field] = item[field]
+
+        # Link fields
+        for field in ("affected_cases", "applicable_cases", "related_cases"):
+            if item.get(field):
+                metadata[field] = item[field]
+
+        return metadata

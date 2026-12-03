@@ -1,0 +1,6 @@
+{
+  "weights": {"version": 0.35, "component": 0.20, "keywords": 0.25, "recency": 0.15, "resolution": 0.05},
+  "decay_days": {"cases": 730, "bugs": 730, "playbooks": 730, "open_cases": 730},
+  "reference_date": "2026-12-03",
+  "cache_size": 64
+}

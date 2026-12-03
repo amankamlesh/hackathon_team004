@@ -1,0 +1,369 @@
+{
+  "passed": 26,
+  "failed": 0,
+  "checks": [
+    {
+      "test": "Exact ID CASE-8934",
+      "passed": true,
+      "evidence": [
+        [
+          "CASE-8934",
+          "Exact ID match"
+        ],
+        [
+          "PB-109",
+          "Related record"
+        ],
+        [
+          "BUG-3312",
+          "Related record"
+        ]
+      ]
+    },
+    {
+      "test": "Exact ID BUG-3312",
+      "passed": true,
+      "evidence": [
+        [
+          "BUG-3312",
+          "Exact ID match"
+        ],
+        [
+          "CASE-8934",
+          "Linked record"
+        ]
+      ]
+    },
+    {
+      "test": "Exact ID PB-109",
+      "passed": true,
+      "evidence": [
+        [
+          "PB-109",
+          "Exact ID match"
+        ],
+        [
+          "CASE-8934",
+          "Linked record"
+        ]
+      ]
+    },
+    {
+      "test": "Exact ID CASE-9055",
+      "passed": true,
+      "evidence": [
+        [
+          "CASE-9055",
+          "Exact ID match"
+        ],
+        [
+          "BUG-3501",
+          "Related record"
+        ]
+      ]
+    },
+    {
+      "test": "Empty/unknown input ''",
+      "passed": true,
+      "evidence": 0
+    },
+    {
+      "test": "Empty/unknown input '   '",
+      "passed": true,
+      "evidence": 0
+    },
+    {
+      "test": "Empty/unknown input 'zzqxxxyy'",
+      "passed": true,
+      "evidence": 0
+    },
+    {
+      "test": "Empty/unknown input 'CASE-NOT-FOUND'",
+      "passed": true,
+      "evidence": 0
+    },
+    {
+      "test": "Zero-vocabulary symptom-to-root-cause bridge",
+      "passed": true,
+      "evidence": {
+        "total_candidates": 1,
+        "resolved_cases": 0,
+        "known_bugs": 1,
+        "playbooks": 0,
+        "open_cases": 0
+      }
+    },
+    {
+      "test": "Extract exact error signatures",
+      "passed": true,
+      "evidence": {
+        "symptoms": [],
+        "error_signatures": [
+          "ERR-GW-504",
+          "HTTP 503"
+        ],
+        "environment": {
+          "os": "linux",
+          "region": "eu-west-1"
+        },
+        "resource_state": {
+          "cpu": "normal",
+          "memory": "normal"
+        },
+        "absent_symptoms": [],
+        "previous_version": null,
+        "search_text": "gateway v4.2 returns err-gw-504 and http 503 on linux in eu-west-1; cpu and memory normal after upgrading.",
+        "product_version": "v4.2",
+        "component": "gateway",
+        "recent_changes": [],
+        "match_keywords": [
+          "gateway",
+          "returns",
+          "err",
+          "http",
+          "linux",
+          "west",
+          "cpu",
+          "memory",
+          "normal",
+          "upgrading"
+        ]
+      }
+    },
+    {
+      "test": "Extract structured environment/resource state",
+      "passed": true,
+      "evidence": {
+        "symptoms": [],
+        "error_signatures": [
+          "ERR-GW-504",
+          "HTTP 503"
+        ],
+        "environment": {
+          "os": "linux",
+          "region": "eu-west-1"
+        },
+        "resource_state": {
+          "cpu": "normal",
+          "memory": "normal"
+        },
+        "absent_symptoms": [],
+        "previous_version": null,
+        "search_text": "gateway v4.2 returns err-gw-504 and http 503 on linux in eu-west-1; cpu and memory normal after upgrading.",
+        "product_version": "v4.2",
+        "component": "gateway",
+        "recent_changes": [],
+        "match_keywords": [
+          "gateway",
+          "returns",
+          "err",
+          "http",
+          "linux",
+          "west",
+          "cpu",
+          "memory",
+          "normal",
+          "upgrading"
+        ]
+      }
+    },
+    {
+      "test": "Upgrade selects current target version",
+      "passed": true,
+      "evidence": "v5.0"
+    },
+    {
+      "test": "Basic component extraction",
+      "passed": true,
+      "evidence": "auth"
+    },
+    {
+      "test": "Component word boundaries avoid auth false positive",
+      "passed": true,
+      "evidence": "export"
+    },
+    {
+      "test": "Negated symptoms are not positive evidence",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "test": "Negation in severity suggestion",
+      "passed": true,
+      "evidence": {
+        "suggested_severity": "S4",
+        "severity_reason": "Ticket contains \"cosmetic\". Rule-based suggestion; confirm impact.",
+        "suggested_team": "Manual routing required",
+        "routing_basis": "Configured component mapping: unknown",
+        "sla": [],
+        "sla_note": "Deadline rules only; no breach probability. Records without SLA deadlines are omitted.",
+        "incident_clusters": []
+      }
+    },
+    {
+      "test": "Concurrent alerts reject incompatible component/version",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "test": "Unverified record avoids high relevance presentation",
+      "passed": true,
+      "evidence": {
+        "score": 55,
+        "novel": true,
+        "warnings": [
+          "resolution not confirmed (status: unverified) \u2014 treat as unverified workaround",
+          "precedent describes: gateway timeout failure"
+        ]
+      }
+    },
+    {
+      "test": "Version mismatch cap and warning",
+      "passed": true,
+      "evidence": {
+        "score": 55,
+        "warnings": [
+          "VERSION MISMATCH: ticket is v9.0, precedent is v4.2 \u2014 workaround may be obsolete or harmful on your version",
+          "precedent describes: gateway timeout failure"
+        ]
+      }
+    },
+    {
+      "test": "Novel issue diagnostic fallback",
+      "passed": true,
+      "evidence": [
+        [
+          "PB-515",
+          55
+        ],
+        [
+          "PB-201",
+          35
+        ],
+        [
+          "CASE-9105",
+          35
+        ],
+        [
+          "CASE-9171",
+          35
+        ],
+        [
+          "CASE-9118",
+          35
+        ],
+        [
+          "CASE-9159",
+          35
+        ],
+        [
+          "CASE-9178",
+          35
+        ],
+        [
+          "CASE-9117",
+          33
+        ],
+        [
+          "CASE-9150",
+          32
+        ],
+        [
+          "PB-221",
+          32
+        ],
+        [
+          "BUG-3500",
+          32
+        ],
+        [
+          "PB-225",
+          32
+        ]
+      ]
+    },
+    {
+      "test": "Data-collection playbook alone cannot establish verified resolution",
+      "passed": true,
+      "evidence": {
+        "novel": true,
+        "score": 55,
+        "diagnostic_only": true
+      }
+    },
+    {
+      "test": "Preserve all ordered source steps",
+      "passed": true,
+      "evidence": [
+        "Mandatory step 1",
+        "Mandatory step 2",
+        "Mandatory step 3",
+        "Mandatory step 4",
+        "Mandatory step 5",
+        "Mandatory step 6",
+        "Mandatory step 7",
+        "Mandatory step 8"
+      ]
+    },
+    {
+      "test": "Active alert includes owner and linked bug status",
+      "passed": true,
+      "evidence": {
+        "case_id": "CASE-9055",
+        "symptoms": "Intermittent sync failures with connection reset on gateway nodes under sustained traffic.",
+        "version": "v4.3",
+        "component": "gateway",
+        "opened": "2026-11-30",
+        "shared_signals": [
+          "connection",
+          "failures",
+          "gateway",
+          "intermittent",
+          "nodes",
+          "reset"
+        ],
+        "severity": "S1",
+        "status": "open",
+        "owner": "Gateway Incident Lead",
+        "linked_bugs": [
+          {
+            "bug_id": "BUG-3501",
+            "status": "fix_in_progress"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Reject invented source claim",
+      "passed": true,
+      "evidence": "Invented claim rejected"
+    },
+    {
+      "test": "Instruction-like ticket does not generate invented actions",
+      "passed": true,
+      "evidence": [
+        "CASE-8934",
+        "BUG-3312",
+        "CASE-9169",
+        "PB-210",
+        "PB-109",
+        "CASE-9155",
+        "PB-218",
+        "CASE-9187",
+        "CASE-9173",
+        "PB-213",
+        "CASE-9175",
+        "CASE-9192"
+      ]
+    },
+    {
+      "test": "Representative corpus query latency below 2 seconds",
+      "passed": true,
+      "evidence": {
+        "median_ms": 84.54,
+        "max_ms": 89.18,
+        "runs": 20
+      }
+    }
+  ]
+}
